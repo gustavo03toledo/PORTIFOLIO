@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #f6f3ec;
+    --bg-surface: #ffffff;
+    --bg-surface-elevated: #ede8dc;
+    --border-subtle: rgba(20, 20, 22, 0.1);
+    --border-strong: rgba(20, 20, 22, 0.2);
+    --text-primary: #141416;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --accent-gold: #9a6534;
+    --accent-gold-soft: rgba(154, 101, 52, 0.14);
+    --accent-wine: #8b2635;
+    --accent-wine-soft: rgba(139, 38, 53, 0.12);
+    --accent-emerald: #059669;
+    --spotlight-color: rgba(154, 101, 52, 0.12);
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg-canvas: #09090b;
+    --bg-surface: #111114;
+    --bg-surface-elevated: #18181c;
+    --border-subtle: rgba(245, 242, 235, 0.09);
+    --border-strong: rgba(245, 242, 235, 0.18);
+    --text-primary: #f5f2eb;
+    --text-secondary: #a8a6a1;
+    --text-muted: #787672;
+    --accent-gold: #d4a373;
+    --accent-gold-soft: rgba(212, 163, 115, 0.14);
+    --accent-wine: #a83244;
+    --accent-wine-soft: rgba(168, 50, 68, 0.18);
+    --accent-emerald: #10b981;
+    --spotlight-color: rgba(212, 163, 115, 0.14);
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Mobile-only horizontal scrollbar hiding for smooth native snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial typography utilities */
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle architectural grid background */
+.bg-architect-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Subtle film grain overlay */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Text editorial gold shimmer */
+.text-editorial-gradient {
+  background: linear-gradient(120deg, var(--text-primary) 15%, var(--accent-gold) 65%, var(--accent-wine) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Infinite marquee animations */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}

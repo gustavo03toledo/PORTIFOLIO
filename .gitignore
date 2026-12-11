@@ -1,0 +1,24 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+
+# Production build
+dist
+build
+
+# Build cache
+*.tsbuildinfo
+
+# Local reference clone & raw root photo copy
+original-portfolio
+FOTO PERFIL.jpeg
+
+# Editor / OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.local
