@@ -8,6 +8,7 @@ import {
   Cpu,
   ExternalLink,
   Github,
+  Layers,
   Lightbulb,
   Lock,
   ShieldAlert,
@@ -202,6 +203,41 @@ export const ProjetoDetalhe: React.FC = () => {
           </div>
         </SpotlightCard>
       </section>
+
+      {/* Application Modules Breakdown (for rich multi-module systems) */}
+      {project.modules && project.modules.length > 0 && (
+        <section className="mt-6">
+          <div className="mb-4 flex items-center gap-2.5">
+            <Layers className="h-5 w-5 text-[var(--accent-gold)]" />
+            <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
+              Módulos &amp; Arquitetura Funcional
+            </h2>
+          </div>
+
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {project.modules.map((mod, idx) => (
+              <SpotlightCard key={mod.title}>
+                <div className="p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tech text-[10px] text-[var(--text-muted)]">
+                      0{idx + 1}
+                    </span>
+                    <span className="rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[var(--accent-gold)]">
+                      {mod.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-base font-bold text-[var(--text-primary)]">
+                    {mod.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {mod.description}
+                  </p>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Key Engineering Highlights */}
       <section className="mt-5 grid gap-5 lg:grid-cols-12">

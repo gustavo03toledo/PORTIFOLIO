@@ -3,15 +3,20 @@ import { motion } from 'framer-motion';
 import {
   BellRing,
   CheckCircle2,
+  CreditCard,
   FileCheck2,
   FileText,
   FolderArchive,
   Gift,
   Lock,
   Package,
+  RefreshCw,
   Scale,
   ShoppingBag,
   Sparkles,
+  TrendingUp,
+  Users,
+  Wallet,
 } from 'lucide-react';
 import { PreviewVariant } from '../data/projects';
 
@@ -112,6 +117,101 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ variant, compact
                 <FileCheck2 className="h-3 w-3 shrink-0" />
                 <span>Portal do Aluno ativo</span>
               </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'controle-financeiro') {
+    return (
+      <div
+        className={`relative ${heightClass} w-full overflow-hidden bg-gradient-to-br from-[#071513] via-[#0B171A] to-[#090B0E] p-3.5 text-[#F5F2EB] select-none sm:p-5`}
+      >
+        <div className="pointer-events-none absolute -top-12 -right-10 h-40 w-40 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-12 -left-10 h-36 w-36 rounded-full bg-[#D4A373]/18 blur-3xl" />
+
+        {/* Header bar */}
+        <div className="flex items-center justify-between border-b border-white/10 pb-2">
+          <div className="flex items-center gap-1.5">
+            <Wallet className="h-3.5 w-3.5 text-emerald-400" />
+            <span className="font-mono-tech text-[9.5px] text-white/75 sm:text-[10px]">
+              controle-financeiro / execucao-de-caixa
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/18 px-2 py-0.5 font-mono-tech text-[8.5px] text-emerald-300">
+            <RefreshCw className="h-2.5 w-2.5" />
+            Outbox Sync
+          </span>
+        </div>
+
+        {/* KPI Row */}
+        <div className="mt-2.5 grid grid-cols-3 gap-2">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2">
+            <p className="font-mono-tech text-[8px] uppercase text-white/50">Caixa Real</p>
+            <p className="mt-0.5 font-display text-xs font-bold text-white sm:text-sm">R$ 4.820</p>
+          </div>
+          <div className="rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-2">
+            <p className="font-mono-tech text-[8px] uppercase text-emerald-300">Projetado</p>
+            <p className="mt-0.5 font-display text-xs font-bold text-emerald-300 sm:text-sm">
+              +R$ 1.640
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#D4A373]/25 bg-[#D4A373]/10 p-2">
+            <p className="font-mono-tech text-[8px] uppercase text-[#E8C59E]">Reserva</p>
+            <p className="mt-0.5 font-display text-xs font-bold text-[#E8C59E] sm:text-sm">
+              18% OK
+            </p>
+          </div>
+        </div>
+
+        {/* Mini Combo Chart + Feature Pills */}
+        <div className="mt-2.5 grid grid-cols-12 gap-2">
+          <div className="col-span-7 rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
+            <div className="flex items-center justify-between text-[8.5px] text-white/55">
+              <span className="inline-flex items-center gap-1">
+                <TrendingUp className="h-3 w-3 text-emerald-400" />
+                Fluxo Anual
+              </span>
+              <span className="font-mono-tech text-emerald-300">Recharts</span>
+            </div>
+            <div className="mt-2 flex h-12 items-end justify-between gap-1.5 px-0.5">
+              {[
+                { rev: 'h-[78%]', exp: 'h-[56%]' },
+                { rev: 'h-[82%]', exp: 'h-[62%]' },
+                { rev: 'h-[74%]', exp: 'h-[52%]' },
+                { rev: 'h-[92%]', exp: 'h-[58%]' },
+                { rev: 'h-[88%]', exp: 'h-[54%]' },
+                { rev: 'h-[96%]', exp: 'h-[48%]' },
+              ].map((bar, idx) => (
+                <div key={idx} className="flex h-full flex-1 items-end gap-0.5">
+                  <div className={`w-1/2 rounded-t-sm bg-emerald-400/80 ${bar.rev}`} />
+                  <div className={`w-1/2 rounded-t-sm bg-[#D4A373]/75 ${bar.exp}`} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="col-span-5 flex flex-col justify-between gap-1.5">
+            <motion.div
+              animate={{ y: [0, -2, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="rounded-xl border border-white/10 bg-white/[0.04] p-2"
+            >
+              <div className="flex items-center gap-1 text-[9px] font-semibold text-[#7DD3FC]">
+                <CreditCard className="h-3 w-3" />
+                <span>Cartões Híbridos</span>
+              </div>
+              <p className="mt-0.5 text-[8px] text-white/55">Parcelas + limite + lote</p>
+            </motion.div>
+
+            <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2">
+              <div className="flex items-center gap-1 text-[9px] font-semibold text-emerald-300">
+                <Users className="h-3 w-3" />
+                <span>Divisão Casal</span>
+              </div>
+              <p className="mt-0.5 text-[8px] text-white/55">50/50 + WhatsApp</p>
             </div>
           </div>
         </div>

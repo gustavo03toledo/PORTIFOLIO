@@ -7,11 +7,18 @@ export type ProjectCategory =
 
 export type PreviewVariant =
   | 'sge-fatec'
+  | 'controle-financeiro'
   | 'sbf-panorama'
   | 'chamada-escolar'
   | 'amigo-secreto'
   | 'catalogo-calcados'
   | 'tokstok-mobile';
+
+export interface ProjectModule {
+  title: string;
+  badge: string;
+  description: string;
+}
 
 export interface Project {
   slug: string;
@@ -23,7 +30,7 @@ export interface Project {
   categoryLabel?: string;
   tags: string[];
   year: string;
-  status: 'Em Produção' | 'Uso Institucional' | 'App Mobile';
+  status: 'Em Produção' | 'Uso Institucional' | 'App Mobile' | 'Web App';
   featured: boolean;
   flagship?: boolean;
   restrictedAccess?: boolean;
@@ -37,6 +44,7 @@ export interface Project {
   challenge: string;
   solution: string;
   highlights: string[];
+  modules?: ProjectModule[];
   architecture: { label: string; value: string }[];
   impact: string;
 }
@@ -82,6 +90,32 @@ export const projects: Project[] = [
       'Notificações Automáticas (Gmail API): disparo automático de e-mails mantendo os discentes atualizados a cada aprovação, devolução ou pendência documental.',
       'Gestão Estruturada de Arquivos (Google Drive API): catalogação e arquivamento automático dos documentos enviados em pastas organizadas, sem downloads manuais.',
     ],
+    modules: [
+      {
+        title: 'Portal do Aluno',
+        badge: 'Autoatendimento',
+        description:
+          'Envio padronizado de termos, aditivos e relatórios de estágio com acompanhamento transparente de cada etapa de análise.',
+      },
+      {
+        title: 'Dashboard Administrativa',
+        badge: 'Triagem & Prazos',
+        description:
+          'Painel central de deferimentos, indeferimentos, filtros avançados e monitoramento de prazos conforme a Lei nº 11.788/08.',
+      },
+      {
+        title: 'Notificações Automáticas',
+        badge: 'Gmail API',
+        description:
+          'Disparo automatizado de e-mails informando alunos sobre aprovações, ajustes necessários e atualizações de status.',
+      },
+      {
+        title: 'Arquivo Estruturado',
+        badge: 'Google Drive API',
+        description:
+          'Catalogação e organização automática de toda a documentação enviada diretamente nas pastas institucionais no Drive.',
+      },
+    ],
     architecture: [
       { label: 'Interface Web', value: 'JavaScript, HTML5 e CSS3' },
       { label: 'Backend / Automação', value: 'Google Apps Script (Serverless)' },
@@ -92,8 +126,94 @@ export const projects: Project[] = [
       'Centralizou integralmente o fluxo de ~900 documentos/ano, eliminou controles paralelos em planilhas avulsas e trouxe conformidade legal e agilidade operacional para a secretaria e coordenação.',
   },
   {
-    slug: 'sbf-panorama-gestao-escolar',
+    slug: 'controle-financeiro-pessoal-familiar',
     index: '02',
+    title: 'Controle Financeiro — Execução de Caixa & Cartões',
+    shortTitle: 'Controle Financeiro',
+    tagline:
+      'Aplicação financeira Full Stack com Optimistic UI, fila Outbox idempotente, gestão híbrida de cartões, gráficos Recharts e divisão de contas para casais.',
+    category: 'Full Stack',
+    categoryLabel: 'Aplicação Web Full Stack • Finanças & Engenharia de Estado',
+    tags: [
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Recharts',
+      'Google Apps Script',
+      'Google Sheets',
+      'Optimistic UI',
+      'Outbox Pattern',
+    ],
+    year: '2026',
+    status: 'Web App',
+    featured: true,
+    repoUrl: 'https://github.com/gustavo03toledo/CONTROLE-FINANCEIRO',
+    preview: 'controle-financeiro',
+    accent: '#10B981',
+    summary:
+      'Sistema completo de controle financeiro pessoal e familiar que transforma planilhas do Google Sheets em um app ágil de execução de caixa, controle de pagamentos, cartões de crédito parcelados, projeção anual e acerto de contas entre casais — com motor de cálculo no cliente, sincronização resiliente via fila Outbox e Modo Demo embutido.',
+    challenge:
+      'Gerenciar orçamento doméstico, faturas parceladas de múltiplos cartões e divisão de despesas entre duas pessoas diretamente em planilhas é lento no celular, propenso a erros de fórmula e sofre com latência de rede quando cada clique depende de uma resposta síncrona do servidor.',
+    solution:
+      'Desenvolvi um front-end em React + Vite + Recharts com um motor financeiro client-side (calculations.js) que espelha 100% das regras do backend em Google Apps Script. Todas as alterações aplicam Optimistic UI instantânea e entram em uma fila Outbox persistida em localStorage com requestId idempotente, retry automático para falhas transitórias e comunicação POST sem bloqueio de CORS preflight.',
+    highlights: [
+      'Optimistic UI + Motor Financeiro no Cliente: recalcula na hora Caixa Real, Saldo Projetado, Total Já Pago, Falta Pagar, Taxa de Reserva e Mês da Virada antes mesmo do retorno da API.',
+      'Fila Outbox Resiliente & Idempotente: enfileira mutações em segundo plano no localStorage com requestId único, retry automático (LOCK_TIMEOUT / falhas de rede) e banner não-bloqueante para reenviar sem nunca duplicar lançamentos.',
+      'Gestão Híbrida de Cartões de Crédito: combina lançamento de fatura fechada (com edição em lote dos próximos meses) e despesas parceladas detalhadas por categoria, acusando automaticamente qualquer diferença não detalhada.',
+      'Divisão de Contas para Casais + WhatsApp: atribuição individual ou 50/50 por despesa, filtros de pendências, baixa de pagamentos em lote e geração de resumo formatado pronto para envio direto no WhatsApp.',
+      'Controle Inteligente de Recorrência: modal de decisão de escopo ao editar ou excluir valores, permitindo aplicar a mudança apenas no mês selecionado ou replicar para todos os meses futuros.',
+      'Modo Demo Automático: quando a variável de API não está configurada, o app carrega um dataset completo de demonstração para navegação e testes imediatos.',
+    ],
+    modules: [
+      {
+        title: 'Dashboard & KPIs de Caixa',
+        badge: 'Recharts',
+        description:
+          'Cards de Caixa Real, Saldo Projetado, Reservas e Execução de Pagamentos acompanhados por gráfico combinado anual e donut de despesas por categoria.',
+      },
+      {
+        title: 'Cartões de Crédito Híbridos',
+        badge: 'Parcelas & Limite',
+        description:
+          'Drawer dedicado por cartão com uso percentual do limite, fatura em lote para próximos meses, compras parceladas e detector de discrepâncias.',
+      },
+      {
+        title: 'Divisão de Contas (Casal)',
+        badge: 'WhatsApp Sync',
+        description:
+          'Organiza quem paga cada conta (Parceiro A, Parceiro B ou 50/50), permite quitação em lote e gera a mensagem consolidada pronta para o WhatsApp.',
+      },
+      {
+        title: 'Visão Anual & Escopo',
+        badge: 'Acordeão 12M',
+        description:
+          'Tabela anual expansível por categoria/mês com modal de escopo que escolhe entre editar apenas o mês atual ou propagar para meses futuros.',
+      },
+      {
+        title: 'Motor Client-Side',
+        badge: 'Optimistic UI',
+        description:
+          'Regras financeiras espelhadas no navegador para feedback imediato em cada clique, sem travar a interface esperando o Google Sheets.',
+      },
+      {
+        title: 'Fila Outbox Idempotente',
+        badge: 'Resiliência',
+        description:
+          'Sincronização em segundo plano com retry automático, proteção contra duplicidade por requestId e recuperação de falhas em 1 clique.',
+      },
+    ],
+    architecture: [
+      { label: 'Frontend & Gráficos', value: 'React 18 + Vite + Tailwind + Recharts' },
+      { label: 'Estado & Resiliência', value: 'Context API + Optimistic UI + Outbox' },
+      { label: 'Backend & Base', value: 'Google Apps Script + Google Sheets' },
+      { label: 'Protocolo HTTP', value: 'POST text/plain (zero CORS preflight)' },
+    ],
+    impact:
+      'Entregou velocidade de aplicativo nativo sobre a praticidade do Google Sheets, unindo rigor de engenharia distribuída (Outbox + idempotência) a uma rotina financeira familiar muito mais clara e sem atrito.',
+  },
+  {
+    slug: 'sbf-panorama-gestao-escolar',
+    index: '03',
     title: 'SBF Panorama — Gestão Escolar & Bolsa Família',
     shortTitle: 'SBF Panorama',
     tagline:
@@ -137,7 +257,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'chamada-escolar-jd-panorama',
-    index: '03',
+    index: '04',
     title: 'Chamada Escolar — Jd. Panorama',
     shortTitle: 'Chamada Escolar',
     tagline:
@@ -147,7 +267,7 @@ export const projects: Project[] = [
     tags: ['React', 'Vite', 'Tailwind CSS', 'Google Apps Script', 'Google Sheets', 'Mobile-First'],
     year: '2026',
     status: 'Em Produção',
-    featured: true,
+    featured: false,
     restrictedAccess: true,
     privacyNote:
       'Aplicação ativa no dia a dia escolar para lançamento de frequência. Por manipular listagens nominais de turmas e registros de presença de estudantes (LGPD), o acesso externo à produção permanece bloqueado.',
@@ -177,7 +297,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sorteador-amigo-secreto',
-    index: '04',
+    index: '05',
     title: 'Sorteador de Amigo Secreto — Sigilo Absoluto',
     shortTitle: 'Amigo Secreto',
     tagline:
@@ -214,7 +334,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'catalogo-dinamico-calcados',
-    index: '05',
+    index: '06',
     title: 'Catálogo Dinâmico de Calçados',
     shortTitle: 'Catálogo Calçados',
     tagline:
@@ -251,7 +371,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tokstok-mobile-estoque',
-    index: '06',
+    index: '07',
     title: 'TokStok Mobile — Gestão de Estoque',
     shortTitle: 'TokStok Mobile',
     tagline:
