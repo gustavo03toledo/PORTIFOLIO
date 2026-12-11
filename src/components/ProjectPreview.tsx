@@ -4,6 +4,7 @@ import {
   BellRing,
   CheckCircle2,
   CreditCard,
+  Eye,
   FileCheck2,
   FileText,
   FolderArchive,
@@ -13,7 +14,6 @@ import {
   RefreshCw,
   Scale,
   ShoppingBag,
-  Sparkles,
   TrendingUp,
   Users,
   Wallet,
@@ -372,7 +372,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ variant, compact
               /#/revelar#bX9kQ2...e84f
             </p>
             <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#D4A373] px-3 py-1 text-[10px] font-semibold text-[#14100C]">
-              <Sparkles className="h-3 w-3" />
+              <Eye className="h-3 w-3" />
               Toque para revelar
             </div>
           </motion.div>

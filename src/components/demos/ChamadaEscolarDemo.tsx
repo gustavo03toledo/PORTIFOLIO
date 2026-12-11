@@ -131,7 +131,7 @@ export const ChamadaEscolarDemo: React.FC = () => {
           </div>
           <div>
             <h3 className="font-display text-base font-bold sm:text-lg">
-              Chamada Escolar Mobile-First (Demo)
+              Chamada Escolar
             </h3>
             <p className="text-xs text-[var(--text-secondary)]">
               Interface projetada para professores lançarem frequência em segundos pelo celular
@@ -155,7 +155,7 @@ export const ChamadaEscolarDemo: React.FC = () => {
       </div>
 
       {/* Feedback Banner */}
-      <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-emerald-500/8 px-4 py-2 text-xs text-emerald-400 sm:px-5">
+      <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-emerald-500/10 px-4 py-2 text-xs text-emerald-700 dark:text-emerald-400 sm:px-5">
         <CheckCircle2 className="h-4 w-4 shrink-0" />
         <span>{savedMsg}</span>
       </div>
@@ -185,7 +185,7 @@ export const ChamadaEscolarDemo: React.FC = () => {
               type="button"
               onClick={markAllPresent}
               disabled={noClassDay}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-400 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-700 disabled:opacity-40 dark:text-emerald-400 cursor-pointer"
             >
               <CheckCheck className="h-3.5 w-3.5" />
               Todos Presentes
@@ -209,15 +209,15 @@ export const ChamadaEscolarDemo: React.FC = () => {
         <div className="mt-4 grid gap-3 sm:grid-cols-12 sm:items-center">
           <div className="grid grid-cols-4 gap-2 sm:col-span-7">
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center">
-              <p className="font-display text-base font-bold text-emerald-400">{metrics.p}</p>
+              <p className="font-display text-base font-bold text-emerald-600 dark:text-emerald-400">{metrics.p}</p>
               <p className="font-mono-tech text-[9px] text-[var(--text-muted)]">Presentes</p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center">
-              <p className="font-display text-base font-bold text-rose-400">{metrics.f}</p>
+              <p className="font-display text-base font-bold text-rose-600 dark:text-rose-400">{metrics.f}</p>
               <p className="font-mono-tech text-[9px] text-[var(--text-muted)]">Faltas</p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center">
-              <p className="font-display text-base font-bold text-sky-400">{metrics.at}</p>
+              <p className="font-display text-base font-bold text-sky-600 dark:text-sky-400">{metrics.at}</p>
               <p className="font-mono-tech text-[9px] text-[var(--text-muted)]">Atestados</p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center">
@@ -242,7 +242,7 @@ export const ChamadaEscolarDemo: React.FC = () => {
 
         {/* Student Roll-Call List */}
         {noClassDay ? (
-          <div className="mt-5 rounded-2xl border border-amber-400/35 bg-amber-400/10 p-6 text-center text-xs text-amber-200">
+          <div className="mt-5 rounded-2xl border border-amber-500/35 bg-amber-500/10 p-6 text-center text-xs text-amber-800 dark:text-amber-200">
             <CalendarOff className="mx-auto h-6 w-6" />
             <p className="mt-2 font-display text-sm font-bold">Dia Sem Aula Ativo (Ex: Conselho / Feriado)</p>
             <p className="mt-1 text-[var(--text-secondary)]">
@@ -280,7 +280,7 @@ export const ChamadaEscolarDemo: React.FC = () => {
                   </div>
 
                   {blocked ? (
-                    <span className="rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono-tech text-[10px] font-bold text-amber-300">
+                    <span className="rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-1 font-mono-tech text-[10px] font-bold text-amber-800 dark:text-amber-300">
                       BLOQUEADO ({st.movedCode})
                     </span>
                   ) : (

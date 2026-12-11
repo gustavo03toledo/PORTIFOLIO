@@ -315,7 +315,7 @@ export const Contato: React.FC<ContatoProps> = ({ onCopyEmail, emailCopied }) =>
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--text-primary)] px-6 py-3.5 text-sm font-semibold text-[var(--bg-canvas)] transition-opacity hover:opacity-95 sm:w-auto cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  Preparar Mensagem
+                  Enviar
                 </MagneticButton>
               </div>
             </form>

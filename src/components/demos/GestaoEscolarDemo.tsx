@@ -147,7 +147,7 @@ export const GestaoEscolarDemo: React.FC = () => {
           </div>
           <div>
             <h3 className="font-display text-base font-bold sm:text-lg">
-              SBF Panorama — Gestão Escolar (Demo)
+              Gestão Escolar &amp; Bolsa Família
             </h3>
             <p className="text-xs text-[var(--text-secondary)]">
               Teste a conferência Bolsa Família, emissão de declarações A4 e Lista Piloto SED × Drive
@@ -204,11 +204,11 @@ export const GestaoEscolarDemo: React.FC = () => {
               <p className="text-[11px] text-[var(--text-muted)]">Fila de Pendências</p>
             </div>
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-              <p className="font-display text-2xl font-bold text-amber-400">{stats.abaixoLimite}</p>
+              <p className="font-display text-2xl font-bold text-amber-600 dark:text-amber-400">{stats.abaixoLimite}</p>
               <p className="text-[11px] text-[var(--text-muted)]">Abaixo do Limite</p>
             </div>
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
-              <p className="font-display text-2xl font-bold text-emerald-400">{stats.conferidos}</p>
+              <p className="font-display text-2xl font-bold text-emerald-600 dark:text-emerald-400">{stats.conferidos}</p>
               <p className="text-[11px] text-[var(--text-muted)]">Conferidos</p>
             </div>
           </div>
@@ -243,8 +243,8 @@ export const GestaoEscolarDemo: React.FC = () => {
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono-tech text-[11px] font-bold ${
                           below
-                            ? 'bg-amber-400/20 text-amber-300'
-                            : 'bg-emerald-500/15 text-emerald-400'
+                            ? 'bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                            : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                         }`}
                       >
                         {below && <AlertTriangle className="h-3 w-3" />}

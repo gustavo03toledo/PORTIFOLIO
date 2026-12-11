@@ -205,9 +205,9 @@ export const ControleFinanceiroDemo: React.FC = () => {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-display text-base font-bold sm:text-lg">
-                Controle Financeiro (Demo)
+                Controle Financeiro
               </h3>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono-tech text-[10px] text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono-tech text-[10px] text-emerald-700 dark:text-emerald-400">
                 <RefreshCw className="h-2.5 w-2.5" />
                 {outboxPulse}
               </span>
@@ -272,7 +272,9 @@ export const ControleFinanceiroDemo: React.FC = () => {
           </div>
           <p
             className={`mt-1 font-display text-lg font-bold sm:text-xl ${
-              summary.saldoProjetado >= 0 ? 'text-emerald-400' : 'text-rose-400'
+              summary.saldoProjetado >= 0
+                ? 'text-emerald-600 dark:text-emerald-400'
+                : 'text-rose-600 dark:text-rose-400'
             }`}
           >
             {brl(summary.saldoProjetado)}
@@ -552,9 +554,9 @@ export const ControleFinanceiroDemo: React.FC = () => {
                   <span
                     className={`shrink-0 rounded-full px-3 py-1 font-mono-tech text-[10px] font-bold ${
                       item.owner === 'SPLIT'
-                        ? 'bg-emerald-500/15 text-emerald-400'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                         : item.owner === 'A'
-                          ? 'bg-sky-500/15 text-sky-400'
+                          ? 'bg-sky-500/15 text-sky-700 dark:text-sky-400'
                           : 'bg-[var(--accent-gold-soft)] text-[var(--accent-gold)]'
                     }`}
                   >
@@ -568,7 +570,7 @@ export const ControleFinanceiroDemo: React.FC = () => {
           <div className="space-y-4 lg:col-span-5">
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-2xl border border-sky-500/30 bg-sky-500/10 p-4">
-                <p className="font-mono-tech text-[10px] uppercase text-sky-300">Pessoa A</p>
+                <p className="font-mono-tech text-[10px] uppercase text-sky-700 dark:text-sky-300">Pessoa A</p>
                 <p className="mt-1 font-display text-xl font-bold">{brl(coupleSummary.totalA)}</p>
               </div>
               <div className="rounded-2xl border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] p-4">

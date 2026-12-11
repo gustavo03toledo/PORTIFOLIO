@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   GraduationCap,
   MapPin,
-  Sparkles,
 } from 'lucide-react';
 import profilePhoto from '../assets/profile-photo.jpeg';
 import { academicCycles, profile, skillGroups } from '../data/profile';
@@ -272,7 +271,6 @@ export const Sobre: React.FC = () => {
                           : 'border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]'
                       }`}
                     >
-                      {item.highlight && <Sparkles className="h-3 w-3" />}
                       {item.name}
                     </span>
                   ))}

@@ -15,8 +15,6 @@ import {
   Lock,
   MapPin,
   MoveHorizontal,
-  Play,
-  Sparkles,
 } from 'lucide-react';
 import profilePhoto from '../assets/profile-photo.jpeg';
 import { profile, stackRibbonRow1, stackRibbonRow2 } from '../data/profile';
@@ -337,18 +335,6 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
                   </p>
                 </div>
               </motion.div>
-
-              {/* Floating Production Tag */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                className="absolute -left-3 bottom-24 z-20 hidden items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 px-3.5 py-2 shadow-xl backdrop-blur-xl sm:flex sm:-left-6"
-              >
-                <Sparkles className="h-4 w-4 text-[var(--accent-gold)]" />
-                <span className="font-mono-tech text-[11px] font-medium text-[var(--text-primary)]">
-                  React • TS • Node • Expo
-                </span>
-              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -520,7 +506,7 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
             className="hidden items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] md:inline-flex"
           >
             <Layers className="h-4 w-4 text-[var(--accent-gold)]" />
-            Ver todos os {projects.length} projetos
+            Ver todos ({projects.length})
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -543,11 +529,11 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded-full bg-[var(--accent-gold)] px-3 py-1 font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#111]">
-                      Destaque Principal • Case 01
+                      Destaque
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] px-3 py-1 font-mono-tech text-[10px] text-[var(--accent-gold)]">
                       <Lock className="h-3 w-3" />
-                      Uso Institucional • FATEC
+                      Uso Interno
                     </span>
                   </div>
 
@@ -590,20 +576,11 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
                   </div>
 
                   <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center md:mt-6 md:gap-3">
-                    {flagshipProject.hasInteractiveDemo && (
-                      <Link
-                        to={`/projetos/${flagshipProject.slug}/demo`}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-gold)] px-5 py-3 text-xs font-bold text-[#111] transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full sm:py-2.5"
-                      >
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                        Testar Demo Interativa
-                      </Link>
-                    )}
                     <Link
                       to={`/projetos/${flagshipProject.slug}`}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--text-primary)] px-5 py-3 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full sm:py-2.5"
                     >
-                      Ler Estudo de Caso Completo
+                      Ver Projeto
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     <a
@@ -648,7 +625,7 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
             className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3.5 text-xs font-semibold text-[var(--text-primary)] active:scale-[0.98]"
           >
             <Layers className="h-4 w-4 text-[var(--accent-gold)]" />
-            Ver catálogo completo ({projects.length} projetos)
+            Todos os projetos ({projects.length})
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -691,7 +668,7 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
                   onClick={() => navigate('/contato')}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--text-primary)] px-6 py-3.5 text-sm font-semibold text-[var(--bg-canvas)] sm:w-auto sm:rounded-full cursor-pointer"
                 >
-                  Iniciar Conversa
+                  Entrar em contato
                   <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
                 <a

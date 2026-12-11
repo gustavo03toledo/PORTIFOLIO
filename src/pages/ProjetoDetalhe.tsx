@@ -11,14 +11,17 @@ import {
   Layers,
   Lightbulb,
   Lock,
-  Play,
-  ShieldAlert,
+  ShieldCheck,
   Target,
   Zap,
 } from 'lucide-react';
 import { getProjectBySlug, projects } from '../data/projects';
 import { ProjectPreview } from '../components/ProjectPreview';
 import { SpotlightCard } from '../components/SpotlightCard';
+import { SgeFatecDemo } from '../components/demos/SgeFatecDemo';
+import { ControleFinanceiroDemo } from '../components/demos/ControleFinanceiroDemo';
+import { GestaoEscolarDemo } from '../components/demos/GestaoEscolarDemo';
+import { ChamadaEscolarDemo } from '../components/demos/ChamadaEscolarDemo';
 
 export const ProjetoDetalhe: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -30,7 +33,7 @@ export const ProjetoDetalhe: React.FC = () => {
         <p className="font-mono-tech text-xs uppercase text-[var(--accent-gold)]">Erro 404</p>
         <h1 className="mt-3 font-display text-3xl font-bold">Projeto não encontrado</h1>
         <p className="mt-3 text-sm text-[var(--text-secondary)]">
-          O estudo de caso que você procurou não existe ou foi movido.
+          O projeto que você procurou não existe ou foi movido.
         </p>
         <Link
           to="/projetos"
@@ -48,6 +51,23 @@ export const ProjetoDetalhe: React.FC = () => {
   const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
   const isRestricted = Boolean(project.restrictedAccess);
 
+  const renderInteractiveDemo = () => {
+    switch (project.slug) {
+      case 'sge-fatec-gestao-estagios':
+        return <SgeFatecDemo />;
+      case 'controle-financeiro-pessoal-familiar':
+        return <ControleFinanceiroDemo />;
+      case 'sbf-panorama-gestao-escolar':
+        return <GestaoEscolarDemo />;
+      case 'chamada-escolar-jd-panorama':
+        return <ChamadaEscolarDemo />;
+      default:
+        return null;
+    }
+  };
+
+  const inlineDemo = renderInteractiveDemo();
+
   return (
     <article className="mx-auto w-full max-w-5xl overflow-x-clip px-4 pt-22 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
       {/* Back breadcrumb */}
@@ -56,68 +76,46 @@ export const ProjetoDetalhe: React.FC = () => {
         className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-gold)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Voltar para todos os projetos
+        Projetos
       </Link>
 
-      {/* Header */}
+      {/* Clean Minimal Editorial Header */}
       <motion.header
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55 }}
-        className="mt-6"
+        transition={{ duration: 0.5 }}
+        className="mt-5"
       >
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-mono-tech font-semibold text-[var(--accent-gold)]">
-            {project.flagship ? 'DESTAQUE PRINCIPAL • CASE 01' : `PROJETO ${project.index}`}
+            {project.index}
           </span>
           <span className="text-[var(--text-muted)]">•</span>
           <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-0.5 text-[var(--text-secondary)]">
-            {project.categoryLabel ?? project.category}
+            {project.category}
           </span>
           {isRestricted ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] px-3 py-0.5 font-mono-tech text-[11px] text-[var(--accent-gold)]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] px-2.5 py-0.5 font-mono-tech text-[11px] text-[var(--accent-gold)]">
               <Lock className="h-3 w-3" />
-              {project.status} • Acesso Restrito ({project.year})
+              Uso Interno • {project.year}
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-0.5 font-mono-tech text-[11px] text-emerald-500">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono-tech text-[11px] text-emerald-600 dark:text-emerald-400">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {project.status} ({project.year})
+              {project.status} • {project.year}
             </span>
           )}
         </div>
 
-        <h1 className="mt-3.5 font-display text-[1.75rem] font-bold leading-[1.14] tracking-tight sm:mt-4 sm:text-5xl">
+        <h1 className="mt-3.5 font-display text-[1.8rem] font-bold leading-[1.12] tracking-tight sm:mt-4 sm:text-5xl">
           {project.title}
         </h1>
-        <p className="mt-3.5 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-4 sm:text-lg">
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:mt-4 sm:text-lg">
           {project.summary}
         </p>
 
-        {/* Privacy / LGPD Notice for Restricted Production Systems */}
-        {isRestricted && project.privacyNote && (
-          <div className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] p-4 sm:p-5">
-            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-gold)]" />
-            <div className="text-xs leading-relaxed sm:text-sm">
-              <p className="font-display font-bold text-[var(--text-primary)]">
-                Ambiente em Produção Protegido (LGPD)
-              </p>
-              <p className="mt-1 text-[var(--text-secondary)]">{project.privacyNote}</p>
-            </div>
-          </div>
-        )}
-
         {/* Action Links */}
-        <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-          {project.hasInteractiveDemo && (
-            <Link
-              to={`/projetos/${project.slug}/demo`}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-gold)] px-6 py-3 text-sm font-bold text-[#111] shadow-lg shadow-black/20 transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              Testar Demo Interativa
-            </Link>
-          )}
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           {project.liveUrl && !isRestricted && (
             <a
               href={project.liveUrl}
@@ -126,28 +124,24 @@ export const ProjetoDetalhe: React.FC = () => {
               className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--text-primary)] px-6 py-3 text-sm font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full"
             >
               <ExternalLink className="h-4 w-4" />
-              Abrir Aplicação ao Vivo
+              Abrir App
             </a>
           )}
           <a
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.02] sm:w-auto sm:rounded-full ${
-              !project.hasInteractiveDemo && (isRestricted || !project.liveUrl)
-                ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
-                : 'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]'
-            }`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] sm:w-auto sm:rounded-full"
           >
             <Github className="h-4 w-4" />
-            Repositório GitHub
+            GitHub
           </a>
           {project.extraRepoUrl && (
             <a
               href={project.extraRepoUrl.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] sm:w-auto sm:rounded-full"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] sm:w-auto sm:rounded-full"
             >
               <Github className="h-4 w-4" />
               {project.extraRepoUrl.label}
@@ -156,15 +150,32 @@ export const ProjetoDetalhe: React.FC = () => {
         </div>
       </motion.header>
 
-      {/* Interactive Preview Stage */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="mt-10 overflow-hidden rounded-3xl border border-[var(--border-strong)] shadow-2xl shadow-black/25"
-      >
-        <ProjectPreview variant={project.preview} />
-      </motion.div>
+      {/* INLINE INTERACTIVE DEMO (replaces static preview image for restricted projects!) */}
+      {inlineDemo ? (
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
+          className="mt-8"
+        >
+          {project.privacyNote && (
+            <div className="mb-3 flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
+              <span>{project.privacyNote}</span>
+            </div>
+          )}
+          {inlineDemo}
+        </motion.section>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08 }}
+          className="mt-8 overflow-hidden rounded-3xl border border-[var(--border-strong)] shadow-2xl shadow-black/20"
+        >
+          <ProjectPreview variant={project.preview} />
+        </motion.div>
+      )}
 
       {/* Architecture Metadata Grid */}
       <section className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
@@ -190,10 +201,10 @@ export const ProjetoDetalhe: React.FC = () => {
             <div className="flex items-center gap-2.5 text-[var(--accent-wine)]">
               <Target className="h-5 w-5" />
               <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                Cenário e Problema
+                Problema
               </h2>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
               {project.challenge}
             </p>
           </div>
@@ -204,23 +215,23 @@ export const ProjetoDetalhe: React.FC = () => {
             <div className="flex items-center gap-2.5 text-[var(--accent-gold)]">
               <Lightbulb className="h-5 w-5" />
               <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                Solução Arquitetada
+                Solução
               </h2>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
               {project.solution}
             </p>
           </div>
         </SpotlightCard>
       </section>
 
-      {/* Application Modules Breakdown (for rich multi-module systems) */}
+      {/* Application Modules Breakdown */}
       {project.modules && project.modules.length > 0 && (
         <section className="mt-6">
           <div className="mb-4 flex items-center gap-2.5">
             <Layers className="h-5 w-5 text-[var(--accent-gold)]" />
             <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-              Módulos &amp; Arquitetura Funcional
+              Módulos
             </h2>
           </div>
 
@@ -257,7 +268,7 @@ export const ProjetoDetalhe: React.FC = () => {
               <div className="flex items-center gap-2.5 text-[var(--accent-gold)]">
                 <Cpu className="h-5 w-5" />
                 <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                  Recursos Implementados & Decisões Técnicas
+                  Principais Recursos
                 </h2>
               </div>
               <ul className="mt-5 space-y-3.5">
@@ -292,7 +303,7 @@ export const ProjetoDetalhe: React.FC = () => {
 
               <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
                 <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                  Tecnologias Utilizadas
+                  Tecnologias
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {project.tags.map((tag) => (
@@ -310,7 +321,7 @@ export const ProjetoDetalhe: React.FC = () => {
         </div>
       </section>
 
-      {/* Previous / Next Case Study Navigation */}
+      {/* Previous / Next Navigation */}
       <nav
         aria-label="Navegação entre projetos"
         className="mt-12 grid gap-4 border-t border-[var(--border-subtle)] pt-8 sm:grid-cols-2"
@@ -321,7 +332,7 @@ export const ProjetoDetalhe: React.FC = () => {
         >
           <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[var(--text-muted)]">
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
-            Projeto Anterior
+            Anterior
           </span>
           <p className="mt-1.5 font-display text-base font-bold group-hover:text-[var(--accent-gold)]">
             {prevProject.title}
@@ -333,7 +344,7 @@ export const ProjetoDetalhe: React.FC = () => {
           className="group rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-right transition-colors hover:border-[var(--accent-gold)]"
         >
           <span className="inline-flex items-center justify-end gap-1.5 font-mono-tech text-[11px] text-[var(--text-muted)]">
-            Próximo Projeto
+            Próximo
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
           </span>
           <p className="mt-1.5 font-display text-base font-bold group-hover:text-[var(--accent-gold)]">

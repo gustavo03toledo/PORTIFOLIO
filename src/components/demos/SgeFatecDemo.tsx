@@ -265,7 +265,7 @@ export const SgeFatecDemo: React.FC = () => {
       </div>
 
       {/* Live Simulated Gmail / Drive Event Log */}
-      <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] bg-emerald-500/8 px-4 py-2.5 text-xs text-emerald-400 sm:px-5">
+      <div className="flex items-center gap-2.5 border-b border-[var(--border-subtle)] bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-700 dark:text-emerald-400 sm:px-5">
         <MailCheck className="h-4 w-4 shrink-0" />
         <span className="min-w-0 leading-snug">{emailLog}</span>
       </div>
@@ -276,13 +276,13 @@ export const SgeFatecDemo: React.FC = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { label: 'Alunos', value: stats.uniqueStudents, tone: 'text-[var(--text-primary)]' },
-              { label: 'Estágios Ativos', value: stats.activeCount, tone: 'text-emerald-400' },
+              { label: 'Estágios Ativos', value: stats.activeCount, tone: 'text-emerald-600 dark:text-emerald-400' },
               {
                 label: 'Docs em Análise',
                 value: stats.pendingCount,
                 tone: 'text-[var(--accent-gold)]',
               },
-              { label: 'Docs Rejeitados', value: stats.rejectedCount, tone: 'text-rose-400' },
+              { label: 'Docs Rejeitados', value: stats.rejectedCount, tone: 'text-rose-600 dark:text-rose-400' },
             ].map((stat) => (
               <div
                 key={stat.label}
@@ -355,9 +355,9 @@ export const SgeFatecDemo: React.FC = () => {
                         <span
                           className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold ${
                             doc.status === 'Aprovado'
-                              ? 'bg-emerald-500/15 text-emerald-400'
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                               : doc.status === 'Rejeitado'
-                                ? 'bg-rose-500/15 text-rose-400'
+                                ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
                                 : 'bg-[var(--accent-gold-soft)] text-[var(--accent-gold)]'
                           }`}
                         >
@@ -389,7 +389,7 @@ export const SgeFatecDemo: React.FC = () => {
                       </div>
 
                       {doc.reason && (
-                        <p className="mt-2 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+                        <p className="mt-2 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
                           Motivo registrado: {doc.reason}
                         </p>
                       )}
@@ -414,7 +414,7 @@ export const SgeFatecDemo: React.FC = () => {
                             setRejectingId(doc.id);
                             setRejectReason('');
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-400 transition-colors hover:bg-rose-500/20 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-500/20 dark:text-rose-400 cursor-pointer"
                         >
                           <XCircle className="h-3.5 w-3.5" />
                           Indeferir

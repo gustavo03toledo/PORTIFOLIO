@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Github, Lock, Play, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Lock } from 'lucide-react';
 import { Project } from '../data/projects';
 import { ProjectPreview } from './ProjectPreview';
 import { SpotlightCard } from './SpotlightCard';
@@ -39,12 +39,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 <div className="flex flex-wrap items-center gap-2.5 text-xs">
                   <span className="font-mono-tech text-[var(--accent-gold)]">{project.index}</span>
                   <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] px-2.5 py-0.5 font-medium text-[var(--text-secondary)]">
-                    {project.categoryLabel ?? project.category}
+                    {project.category}
                   </span>
                   {isRestricted ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] px-2.5 py-0.5 font-mono-tech text-[11px] text-[var(--accent-gold)]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] px-2.5 py-0.5 font-mono-tech text-[11px] text-[var(--accent-gold)]">
                       <Lock className="h-3 w-3" />
-                      Uso Interno • LGPD
+                      Uso Interno
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono-tech text-[11px] text-emerald-500">
@@ -78,32 +78,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border-subtle)] pt-4">
-                {project.liveUrl && !isRestricted ? (
+                <Link
+                  to={`/projetos/${project.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.03]"
+                >
+                  Ver Projeto
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+
+                {project.liveUrl && !isRestricted && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.03]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
-                    Acessar ao Vivo
+                    Abrir App
                   </a>
-                ) : project.hasInteractiveDemo ? (
-                  <Link
-                    to={`/projetos/${project.slug}/demo`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-gold)] px-4 py-2 text-xs font-bold text-[#111] transition-transform hover:scale-[1.03]"
-                  >
-                    <Play className="h-3.5 w-3.5 fill-current" />
-                    Testar Demo Interativa
-                  </Link>
-                ) : (
-                  <Link
-                    to={`/projetos/${project.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] px-4 py-2 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.03]"
-                  >
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    Ler Estudo de Caso
-                  </Link>
                 )}
 
                 <a
@@ -113,18 +105,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
                 >
                   <Github className="h-3.5 w-3.5" />
-                  Código
+                  GitHub
                 </a>
-
-                {(project.liveUrl || project.hasInteractiveDemo) && (
-                  <Link
-                    to={`/projetos/${project.slug}`}
-                    className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-gold)] transition-transform hover:translate-x-0.5"
-                  >
-                    Estudo de Caso
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                )}
               </div>
             </div>
           </div>
@@ -158,9 +140,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 {project.index} / {project.year}
               </span>
               {isRestricted ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A373]/40 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] text-[#E8C59E] backdrop-blur-md">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#D4A373]/40 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] text-[#E8C59E] backdrop-blur-md">
                   <Lock className="h-3 w-3" />
-                  Acesso Restrito • LGPD
+                  Uso Interno
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-black/65 px-2.5 py-1 font-mono-tech text-[10px] text-emerald-300 backdrop-blur-md">
@@ -221,22 +203,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-3.5 py-2.5 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.02]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
-                  Projeto Online
+                  Abrir App
                 </a>
-              ) : project.hasInteractiveDemo ? (
-                <Link
-                  to={`/projetos/${project.slug}/demo`}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-gold)] px-3.5 py-2.5 text-xs font-bold text-[#111] transition-transform hover:scale-[1.02]"
-                >
-                  <Play className="h-3.5 w-3.5 fill-current" />
-                  Testar Demo
-                </Link>
               ) : (
                 <Link
                   to={`/projetos/${project.slug}`}
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--text-primary)] px-3.5 py-2.5 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.02]"
                 >
-                  Ver Estudo de Caso
+                  Ver Projeto
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               )}
