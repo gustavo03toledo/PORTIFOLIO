@@ -170,7 +170,17 @@ export const ChamadaEscolarDemo: React.FC = () => {
   };
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+      <ComicBubble
+        visible={showTips}
+        onDismiss={() => setShowTips(false)}
+        position="bottom-right"
+        text={
+          viewTab === 'diaria'
+            ? 'Pula fins de semana automaticamente e já bloqueia alunos transferidos (TR) vindos da Lista Piloto.'
+            : 'A Grade Mensal espelha a aba da turma no Google Sheets e atualiza conforme você marca a chamada.'
+        }
+      />
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] bg-gradient-to-r from-emerald-500/12 via-[var(--bg-surface-elevated)] to-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
@@ -278,15 +288,6 @@ export const ChamadaEscolarDemo: React.FC = () => {
 
       {viewTab === 'diaria' ? (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="As setas pulam sábados e domingos automaticamente, e alunos transferidos (TR) já chegam bloqueados da Lista Piloto."
-              />
-            </div>
-          )}
-
           {/* Class Tabs + Business Day Stepper */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5">
@@ -492,15 +493,6 @@ export const ChamadaEscolarDemo: React.FC = () => {
       ) : (
         /* GRADE MENSAL VIEW */
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="A Grade Mensal espelha a aba da turma na planilha do Google Sheets — tudo que você marcar na chamada aparece aqui na hora."
-              />
-            </div>
-          )}
-
           <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
             <table className="w-full min-w-[460px] text-left text-xs">
               <thead>

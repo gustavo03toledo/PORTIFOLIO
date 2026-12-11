@@ -257,7 +257,17 @@ export const SgeFatecDemo: React.FC = () => {
   };
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+      <ComicBubble
+        visible={showTips}
+        onDismiss={() => setShowTips(false)}
+        position="bottom-right"
+        text={
+          role === 'admin'
+            ? 'No sistema real, a triagem organiza ~900 docs/ano direto no Sheets e Drive, com e-mail automático.'
+            : 'Aqui o aluno envia PDFs, acompanha deferimentos e reenvia pendências sem e-mail manual.'
+        }
+      />
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] bg-gradient-to-r from-[#8B2635]/15 via-[var(--bg-surface-elevated)] to-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
@@ -351,16 +361,6 @@ export const SgeFatecDemo: React.FC = () => {
 
       {role === 'admin' ? (
         <div className="p-4 sm:p-6">
-          {/* Comic Bubble explaining real architecture */}
-          {showTips && (
-            <div className="mb-4 flex flex-wrap gap-3">
-              <ComicBubble
-                tail="top-left"
-                text="No sistema original, a triagem organiza ~900 docs/ano direto no Sheets e Drive, com trigger diário de prazos."
-              />
-            </div>
-          )}
-
           {/* Stats Grid */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
@@ -603,15 +603,6 @@ export const SgeFatecDemo: React.FC = () => {
       ) : (
         /* PORTAL DO ALUNO VIEW */
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="Aqui o aluno envia PDFs, acompanha deferimentos e reenvia documentos rejeitados sem depender de e-mail manual."
-              />
-            </div>
-          )}
-
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">

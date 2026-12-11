@@ -196,8 +196,23 @@ export const GestaoEscolarDemo: React.FC = () => {
     setStatusMsg('Demonstração restaurada ao estado inicial.');
   };
 
+  const activeTip =
+    tab === 'bolsa'
+      ? 'Lê o PDF oficial no navegador (PDF.js) e alerta abaixo de 60% (Infantil) ou 75% (Fundamental).'
+      : tab === 'declaracoes'
+        ? 'As declarações puxam o R.A. da Lista Piloto e podem ser impressas em lote para a turma toda.'
+        : tab === 'piloto'
+          ? 'Cruza o relatório da SED com o Drive e marca direito de imagem e peruas escolares em 1 toque.'
+          : 'O Quadro Escolar consolida ativos, movimentados e turnos automaticamente a partir das salas.';
+
   return (
-    <div className="overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+      <ComicBubble
+        visible={showTips}
+        onDismiss={() => setShowTips(false)}
+        position="bottom-right"
+        text={activeTip}
+      />
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] bg-gradient-to-r from-[#D4A373]/15 via-[var(--bg-surface-elevated)] to-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
@@ -281,15 +296,6 @@ export const GestaoEscolarDemo: React.FC = () => {
       {/* TAB 1: BOLSA FAMÍLIA */}
       {tab === 'bolsa' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="O sistema lê o PDF oficial no navegador e separa Infantil (≥60%) de Fundamental (≥75%). Teste alterar as presenças (+/-)!"
-              />
-            </div>
-          )}
-
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
               <p className="font-display text-2xl font-bold text-[var(--accent-gold)]">
@@ -402,15 +408,6 @@ export const GestaoEscolarDemo: React.FC = () => {
       {/* TAB 2: DECLARAÇÕES A4 */}
       {tab === 'declaracoes' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="As declarações puxam o R.A. direto da Lista Piloto e podem ser geradas uma a uma ou em lote para a turma toda."
-              />
-            </div>
-          )}
-
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
@@ -560,15 +557,6 @@ export const GestaoEscolarDemo: React.FC = () => {
       {/* TAB 3: LISTA PILOTO */}
       {tab === 'piloto' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="Compara o PDF da SED com as planilhas do Drive e permite marcar direito de imagem e peruas escolares em 1 toque."
-              />
-            </div>
-          )}
-
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold">
               <Table2 className="h-4 w-4 text-[var(--accent-gold)]" />
@@ -626,15 +614,6 @@ export const GestaoEscolarDemo: React.FC = () => {
       {/* TAB 4: QUADRO ESCOLAR (QE) */}
       {tab === 'qe' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="O Quadro Escolar (QE) consolida ativos, movimentados e distribuição por turno automaticamente a partir das turmas."
-              />
-            </div>
-          )}
-
           <div className="flex items-center gap-2 text-sm font-bold">
             <BarChart3 className="h-4 w-4 text-[var(--accent-gold)]" />
             <span>Consolidado Automático — Quadro Escolar</span>

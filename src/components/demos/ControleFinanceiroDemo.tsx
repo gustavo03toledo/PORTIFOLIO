@@ -254,8 +254,23 @@ export const ControleFinanceiroDemo: React.FC = () => {
     setOutboxPulse('Sincronizado ✓');
   };
 
+  const activeTip =
+    tab === 'dashboard'
+      ? 'Clique no lápis para testar o escopo mensal/futuro e simule a fila Outbox de sincronização!'
+      : tab === 'annual'
+        ? 'Alterações marcadas para "próximos meses" propagam sozinhas para Jan/27 e Fev/27 aqui.'
+        : tab === 'cards'
+          ? 'O modo híbrido compara a fatura fechada com os itens lançados e alerta qualquer diferença.'
+          : 'O casal divide as contas em 1 toque e copia o fechamento pronto pro WhatsApp.';
+
   return (
-    <div className="overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+      <ComicBubble
+        visible={showTips}
+        onDismiss={() => setShowTips(false)}
+        position="bottom-right"
+        text={activeTip}
+      />
       {/* Header */}
       <div className="flex flex-col gap-3 border-b border-[var(--border-subtle)] bg-gradient-to-r from-emerald-500/12 via-[var(--bg-surface-elevated)] to-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex items-center gap-3">
@@ -450,15 +465,6 @@ export const ControleFinanceiroDemo: React.FC = () => {
       {/* TAB 1: CAIXA */}
       {tab === 'dashboard' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4 flex flex-wrap gap-3">
-              <ComicBubble
-                tail="top-left"
-                text="Clique no lápis para testar o modal de recorrência (só este mês ou próximos) e teste a fila Outbox abaixo!"
-              />
-            </div>
-          )}
-
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex items-center justify-between">
@@ -586,15 +592,6 @@ export const ControleFinanceiroDemo: React.FC = () => {
       {/* TAB 2: VISÃO ANUAL ACORDEÃO */}
       {tab === 'annual' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="Alterações com escopo 'próximos meses' propagam automaticamente para Jan/27 e Fev/27 nesta visão anual."
-              />
-            </div>
-          )}
-
           <div className="space-y-2.5">
             {annualRows.map((row) => {
               const balance = row.income - row.expense;
@@ -681,15 +678,6 @@ export const ControleFinanceiroDemo: React.FC = () => {
       {/* TAB 3: CARTÕES */}
       {tab === 'cards' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="O modo híbrido compara a fatura fechada com os gastos detalhados e alerta na hora se faltar lançar algo."
-              />
-            </div>
-          )}
-
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
               <div className="rounded-2xl border border-[var(--border-strong)] bg-gradient-to-br from-[#131826] to-[#0B0D14] p-5 text-[#F5F2EB]">
@@ -800,15 +788,6 @@ export const ControleFinanceiroDemo: React.FC = () => {
       {/* TAB 4: CASAL */}
       {tab === 'couple' && (
         <div className="p-4 sm:p-6">
-          {showTips && (
-            <div className="mb-4">
-              <ComicBubble
-                tail="top-left"
-                text="No sistema real, o casal divide as contas em 1 toque e envia o fechamento do mês pronto no WhatsApp."
-              />
-            </div>
-          )}
-
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <h4 className="flex items-center gap-2 font-display text-sm font-bold">
