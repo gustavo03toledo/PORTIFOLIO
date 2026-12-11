@@ -37,9 +37,9 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
   const featuredProjects = projects.filter((p) => p.featured && !p.flagship);
 
   return (
-    <div className="relative">
+    <div className="relative w-full overflow-x-clip">
       {/* Ambient Hero Glows */}
-      <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#8B2635]/18 via-[#D4A373]/10 to-transparent blur-3xl" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -z-10 h-[560px] w-full max-w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#8B2635]/18 via-[#D4A373]/10 to-transparent blur-3xl" />
 
       {/* =========================================================
           MOBILE-ONLY BESPOKE EDITORIAL HERO (< 768px)
@@ -405,7 +405,7 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
 
         <div className="mt-7 grid gap-4 md:mt-10 md:gap-5 lg:grid-cols-12">
           {/* Graduation Highlight Card */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <SpotlightCard className="h-full">
               <div className="flex h-full flex-col justify-between p-5 sm:p-8">
                 <div>
@@ -457,33 +457,45 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
           </div>
 
           {/* Interactive CLI Inspector */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <InteractiveTerminal />
           </div>
 
-          {/* 3 Engineering Principles — Mobile horizontal swipe strip, Desktop 3-col grid */}
-          <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 no-scrollbar md:mx-0 md:contents">
-            {profile.story.principles.map((item) => (
-              <div
-                key={item.index}
-                className="w-[80vw] max-w-[300px] shrink-0 snap-center md:w-auto md:max-w-none lg:col-span-4"
-              >
-                <SpotlightCard className="h-full">
-                  <div className="p-5 sm:p-6">
-                    <span className="font-mono-tech text-xs text-[var(--accent-gold)]">
-                      {item.index}
-                    </span>
-                    <h3 className="mt-2 font-display text-base font-bold sm:text-lg">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                      {item.description}
-                    </p>
-                  </div>
-                </SpotlightCard>
-              </div>
-            ))}
-          </div>
+          {/* Desktop 3 Engineering Principles (>= md) */}
+          {profile.story.principles.map((item) => (
+            <div key={item.index} className="hidden md:block lg:col-span-4">
+              <SpotlightCard className="h-full">
+                <div className="p-6">
+                  <span className="font-mono-tech text-xs text-[var(--accent-gold)]">
+                    {item.index}
+                  </span>
+                  <h3 className="mt-2 font-display text-lg font-bold">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.description}
+                  </p>
+                </div>
+              </SpotlightCard>
+            </div>
+          ))}
+        </div>
+
+        {/* Mobile Horizontal Swipe Strip for Principles (outside CSS Grid to prevent min-width overflow!) */}
+        <div className="mt-4 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 no-scrollbar md:hidden">
+          {profile.story.principles.map((item) => (
+            <div key={item.index} className="w-[80vw] max-w-[300px] shrink-0 snap-center">
+              <SpotlightCard className="h-full">
+                <div className="p-5">
+                  <span className="font-mono-tech text-xs text-[var(--accent-gold)]">
+                    {item.index}
+                  </span>
+                  <h3 className="mt-2 font-display text-base font-bold">{item.title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                    {item.description}
+                  </p>
+                </div>
+              </SpotlightCard>
+            </div>
+          ))}
         </div>
       </section>
 

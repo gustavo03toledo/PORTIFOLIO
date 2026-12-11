@@ -32,24 +32,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+    <header className="fixed top-0 left-0 right-0 z-50 box-border w-full max-w-[100vw] px-3 pt-3 sm:px-6 sm:pt-4">
       <div
-        className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-3.5 py-2 transition-all duration-300 sm:px-4 sm:py-2.5 ${
+        className={`mx-auto flex w-full max-w-6xl items-center justify-between gap-2 rounded-2xl border px-3.5 py-2 transition-all duration-300 sm:px-4 sm:py-2.5 ${
           scrolled
             ? 'border-[var(--border-strong)] bg-[var(--bg-surface)]/85 shadow-lg shadow-black/15 backdrop-blur-xl'
             : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 backdrop-blur-md'
         }`}
       >
         {/* Brand Monogram */}
-        <Link to="/" className="group flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--bg-canvas)] font-serif-editorial text-base italic text-[var(--accent-gold)] transition-transform group-hover:scale-105 sm:h-9 sm:w-9 sm:text-lg">
+        <Link to="/" className="group flex min-w-0 items-center gap-2.5">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-gold)]/40 bg-[var(--bg-canvas)] font-serif-editorial text-base italic text-[var(--accent-gold)] transition-transform group-hover:scale-105 sm:h-9 sm:w-9 sm:text-lg">
             GT
           </span>
-          <div>
-            <p className="font-display text-[13px] font-bold leading-none tracking-tight sm:text-sm">
+          <div className="min-w-0">
+            <p className="truncate font-display text-[13px] font-bold leading-none tracking-tight sm:text-sm">
               Gustavo Toledo
             </p>
-            <p className="mt-0.5 font-mono-tech text-[9.5px] text-[var(--text-muted)] sm:text-[10px]">
+            <p className="mt-0.5 truncate font-mono-tech text-[9.5px] text-[var(--text-muted)] sm:text-[10px]">
               Full Stack • FATEC &apos;26
             </p>
           </div>

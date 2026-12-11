@@ -48,7 +48,7 @@ export const ProjetoDetalhe: React.FC = () => {
   const isRestricted = Boolean(project.restrictedAccess);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-22 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
+    <article className="mx-auto w-full max-w-5xl overflow-x-clip px-4 pt-22 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
       {/* Back breadcrumb */}
       <Link
         to="/projetos"

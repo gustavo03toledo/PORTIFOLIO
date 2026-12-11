@@ -18,7 +18,7 @@ import { Contato } from './pages/Contato';
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 };
@@ -29,8 +29,26 @@ const AppShell: React.FC = () => {
   const [emailCopied, setEmailCopied] = useState(false);
 
   const handleCopyEmail = useCallback(() => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(profile.email).catch(() => {});
+    const fallbackCopy = () => {
+      const el = document.createElement('textarea');
+      el.value = profile.email;
+      el.setAttribute('readonly', '');
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+      } catch {
+        // ignore
+      }
+      document.body.removeChild(el);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(profile.email).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
     setEmailCopied(true);
     setTimeout(() => setEmailCopied(false), 2400);
@@ -48,7 +66,7 @@ const AppShell: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="relative flex min-h-screen w-full max-w-[100vw] flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Subtle Architectural Grid & Noise Backdrop */}
       <div className="pointer-events-none fixed inset-0 -z-20 bg-architect-grid opacity-45" />
       <div className="pointer-events-none fixed inset-0 -z-10 bg-noise" />
@@ -57,7 +75,7 @@ const AppShell: React.FC = () => {
       <ScrollToTop />
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
 
-      <main className="flex-1">
+      <main className="w-full min-w-0 flex-1">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}

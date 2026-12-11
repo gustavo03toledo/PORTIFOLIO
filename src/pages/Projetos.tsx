@@ -26,7 +26,7 @@ export const Projetos: React.FC = () => {
   }, [category, search]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-22 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
+    <div className="mx-auto w-full max-w-6xl overflow-x-clip px-4 pt-22 pb-16 sm:px-6 sm:pt-36 sm:pb-24">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}

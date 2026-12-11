@@ -145,8 +145,11 @@ export const projects: Project[] = [
       'Outbox Pattern',
     ],
     year: '2026',
-    status: 'Web App',
+    status: 'Em Produção',
     featured: true,
+    restrictedAccess: true,
+    privacyNote:
+      'Aplicação ativa de uso pessoal e familiar para execução de caixa e controle financeiro. Por lidar com informações sensíveis de receitas, despesas, faturas de cartões e contas privadas (LGPD), o ambiente em produção e os dados reais não são expostos ao público.',
     repoUrl: 'https://github.com/gustavo03toledo/CONTROLE-FINANCEIRO',
     preview: 'controle-financeiro',
     accent: '#10B981',

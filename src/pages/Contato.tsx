@@ -127,7 +127,7 @@ export const Contato: React.FC<ContatoProps> = ({ onCopyEmail, emailCopied }) =>
               </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-1 block font-display text-lg font-bold transition-colors hover:text-[var(--accent-gold)]"
+                className="mt-1 block break-all font-display text-lg font-bold transition-colors hover:text-[var(--accent-gold)] sm:break-normal"
               >
                 {profile.email}
               </a>

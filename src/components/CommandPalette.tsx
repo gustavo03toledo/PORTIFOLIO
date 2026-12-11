@@ -128,7 +128,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
     ];
 
     const liveItems: CommandItem[] = projects
-      .filter((p) => p.liveUrl)
+      .filter((p) => p.liveUrl && !p.restrictedAccess)
       .slice(0, 4)
       .map((p) => ({
         id: `live-${p.slug}`,

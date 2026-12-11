@@ -111,14 +111,14 @@ export const InteractiveTerminal: React.FC = () => {
               className="mt-3 space-y-2"
             >
               {current.lines.map((line) => (
-                <div key={line.key} className="flex flex-wrap gap-x-2 leading-relaxed">
-                  <span className="text-[var(--text-muted)]">{line.key}:</span>
+                <div key={line.key} className="flex flex-wrap gap-x-2 break-words leading-relaxed">
+                  <span className="shrink-0 text-[var(--text-muted)]">{line.key}:</span>
                   <span
-                    className={
+                    className={`min-w-0 break-words ${
                       line.accent
                         ? 'font-semibold text-[var(--accent-emerald)]'
                         : 'text-[var(--text-primary)]'
-                    }
+                    }`}
                   >
                     {line.value}
                   </span>
