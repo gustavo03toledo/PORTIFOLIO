@@ -34,6 +34,7 @@ export interface Project {
   featured: boolean;
   flagship?: boolean;
   restrictedAccess?: boolean;
+  hasInteractiveDemo?: boolean;
   privacyNote?: string;
   liveUrl?: string;
   repoUrl: string;
@@ -73,6 +74,7 @@ export const projects: Project[] = [
     featured: true,
     flagship: true,
     restrictedAccess: true,
+    hasInteractiveDemo: true,
     privacyNote:
       'Sistema institucional desenvolvido durante meu estágio na FATEC Cotia. Por tratar documentação acadêmica oficial e dados pessoais de estudantes e empresas concedentes (LGPD), o ambiente de produção permanece restrito à unidade.',
     repoUrl: 'https://github.com/gustavo03toledo/SGE-FATEC',
@@ -148,6 +150,7 @@ export const projects: Project[] = [
     status: 'Em Produção',
     featured: true,
     restrictedAccess: true,
+    hasInteractiveDemo: true,
     privacyNote:
       'Aplicação ativa de uso pessoal e familiar para execução de caixa e controle financeiro. Por lidar com informações sensíveis de receitas, despesas, faturas de cartões e contas privadas (LGPD), o ambiente em produção e os dados reais não são expostos ao público.',
     repoUrl: 'https://github.com/gustavo03toledo/CONTROLE-FINANCEIRO',
@@ -228,6 +231,7 @@ export const projects: Project[] = [
     status: 'Em Produção',
     featured: true,
     restrictedAccess: true,
+    hasInteractiveDemo: true,
     privacyNote:
       'Sistema atualmente em uso operacional em ambiente escolar. Para garantir a proteção de dados sensíveis de alunos, registros escolares (R.A.) e famílias beneficiárias (NIS) conforme a LGPD, o acesso ao ambiente de produção não é aberto ao público.',
     repoUrl: 'https://github.com/gustavo03toledo/gestaoescolarjardimpanorama',
@@ -272,6 +276,7 @@ export const projects: Project[] = [
     status: 'Em Produção',
     featured: false,
     restrictedAccess: true,
+    hasInteractiveDemo: true,
     privacyNote:
       'Aplicação ativa no dia a dia escolar para lançamento de frequência. Por manipular listagens nominais de turmas e registros de presença de estudantes (LGPD), o acesso externo à produção permanece bloqueado.',
     repoUrl: 'https://github.com/gustavo03toledo/appchamada-jdpanorama',

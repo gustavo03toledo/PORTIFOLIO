@@ -11,6 +11,7 @@ import {
   Layers,
   Lightbulb,
   Lock,
+  Play,
   ShieldAlert,
   Target,
   Zap,
@@ -108,6 +109,15 @@ export const ProjetoDetalhe: React.FC = () => {
 
         {/* Action Links */}
         <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          {project.hasInteractiveDemo && (
+            <Link
+              to={`/projetos/${project.slug}/demo`}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-gold)] px-6 py-3 text-sm font-bold text-[#111] shadow-lg shadow-black/20 transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full"
+            >
+              <Play className="h-4 w-4 fill-current" />
+              Testar Demo Interativa
+            </Link>
+          )}
           {project.liveUrl && !isRestricted && (
             <a
               href={project.liveUrl}
@@ -124,7 +134,7 @@ export const ProjetoDetalhe: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-transform hover:scale-[1.02] sm:w-auto sm:rounded-full ${
-              isRestricted || !project.liveUrl
+              !project.hasInteractiveDemo && (isRestricted || !project.liveUrl)
                 ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
                 : 'border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]'
             }`}

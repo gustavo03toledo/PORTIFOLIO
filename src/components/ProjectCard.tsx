@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Github, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Lock, Play, ShieldCheck } from 'lucide-react';
 import { Project } from '../data/projects';
 import { ProjectPreview } from './ProjectPreview';
 import { SpotlightCard } from './SpotlightCard';
@@ -88,6 +88,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                     <ExternalLink className="h-3.5 w-3.5" />
                     Acessar ao Vivo
                   </a>
+                ) : project.hasInteractiveDemo ? (
+                  <Link
+                    to={`/projetos/${project.slug}/demo`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-gold)] px-4 py-2 text-xs font-bold text-[#111] transition-transform hover:scale-[1.03]"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    Testar Demo Interativa
+                  </Link>
                 ) : (
                   <Link
                     to={`/projetos/${project.slug}`}
@@ -108,7 +116,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   Código
                 </a>
 
-                {project.liveUrl && !isRestricted && (
+                {(project.liveUrl || project.hasInteractiveDemo) && (
                   <Link
                     to={`/projetos/${project.slug}`}
                     className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-gold)] transition-transform hover:translate-x-0.5"
@@ -215,6 +223,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   <ExternalLink className="h-3.5 w-3.5" />
                   Projeto Online
                 </a>
+              ) : project.hasInteractiveDemo ? (
+                <Link
+                  to={`/projetos/${project.slug}/demo`}
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-gold)] px-3.5 py-2.5 text-xs font-bold text-[#111] transition-transform hover:scale-[1.02]"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Testar Demo
+                </Link>
               ) : (
                 <Link
                   to={`/projetos/${project.slug}`}

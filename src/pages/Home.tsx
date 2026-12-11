@@ -15,6 +15,7 @@ import {
   Lock,
   MapPin,
   MoveHorizontal,
+  Play,
   Sparkles,
 } from 'lucide-react';
 import profilePhoto from '../assets/profile-photo.jpeg';
@@ -589,6 +590,15 @@ export const Home: React.FC<HomeProps> = ({ onCopyEmail, emailCopied }) => {
                   </div>
 
                   <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center md:mt-6 md:gap-3">
+                    {flagshipProject.hasInteractiveDemo && (
+                      <Link
+                        to={`/projetos/${flagshipProject.slug}/demo`}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent-gold)] px-5 py-3 text-xs font-bold text-[#111] transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full sm:py-2.5"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        Testar Demo Interativa
+                      </Link>
+                    )}
                     <Link
                       to={`/projetos/${flagshipProject.slug}`}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--text-primary)] px-5 py-3 text-xs font-semibold text-[var(--bg-canvas)] transition-transform hover:scale-[1.03] sm:w-auto sm:rounded-full sm:py-2.5"

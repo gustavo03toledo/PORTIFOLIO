@@ -12,6 +12,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { Home } from './pages/Home';
 import { Projetos } from './pages/Projetos';
 import { ProjetoDetalhe } from './pages/ProjetoDetalhe';
+import { DemoPage } from './pages/DemoPage';
 import { Sobre } from './pages/Sobre';
 import { Contato } from './pages/Contato';
 
@@ -91,6 +92,7 @@ const AppShell: React.FC = () => {
               />
               <Route path="/projetos" element={<Projetos />} />
               <Route path="/projetos/:slug" element={<ProjetoDetalhe />} />
+              <Route path="/projetos/:slug/demo" element={<DemoPage />} />
               <Route path="/sobre" element={<Sobre />} />
               <Route
                 path="/contato"

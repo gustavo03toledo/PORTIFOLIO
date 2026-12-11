@@ -13,6 +13,7 @@ import {
   Linkedin,
   Mail,
   Moon,
+  Play,
   Search,
   Sun,
   X,
@@ -127,6 +128,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       },
     ];
 
+    const demoItems: CommandItem[] = projects
+      .filter((p) => p.hasInteractiveDemo)
+      .map((p) => ({
+        id: `demo-${p.slug}`,
+        group: 'Demos Interativas',
+        label: `Testar Demo: ${p.shortTitle}`,
+        subtitle: 'Sandbox seguro com dados fictícios',
+        icon: <Play className="h-4 w-4" />,
+        action: () => navigate(`/projetos/${p.slug}/demo`),
+      }));
+
     const liveItems: CommandItem[] = projects
       .filter((p) => p.liveUrl && !p.restrictedAccess)
       .slice(0, 4)
@@ -139,7 +151,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         action: () => window.open(p.liveUrl!, '_blank', 'noopener,noreferrer'),
       }));
 
-    return [...nav, ...projectItems, ...liveItems, ...quickActions];
+    return [...nav, ...demoItems, ...projectItems, ...liveItems, ...quickActions];
   }, [navigate, theme, toggleTheme, onCopyEmail, copiedLocal]);
 
   const filtered = useMemo(() => {
