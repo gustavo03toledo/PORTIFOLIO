@@ -1,16 +1,18 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   Cpu,
   ExternalLink,
   Github,
   Layers,
   Lightbulb,
   Lock,
+  MonitorPlay,
   ShieldCheck,
   Target,
   Zap,
@@ -26,6 +28,11 @@ import { ChamadaEscolarDemo } from '../components/demos/ChamadaEscolarDemo';
 export const ProjetoDetalhe: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProjectBySlug(slug) : undefined;
+  const [demoOpen, setDemoOpen] = useState(false);
+
+  useEffect(() => {
+    setDemoOpen(false);
+  }, [slug]);
 
   if (!project) {
     return (
@@ -150,21 +157,72 @@ export const ProjetoDetalhe: React.FC = () => {
         </div>
       </motion.header>
 
-      {/* INLINE INTERACTIVE DEMO (replaces static preview image for restricted projects!) */}
+      {/* COLLAPSIBLE INTERACTIVE DEMO SHUTTER ("Persiana") */}
       {inlineDemo ? (
         <motion.section
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08 }}
-          className="mt-8"
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="mt-8 overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-lg shadow-black/10"
         >
-          {project.privacyNote && (
-            <div className="mb-3 flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--text-secondary)]">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
-              <span>{project.privacyNote}</span>
+          <button
+            type="button"
+            onClick={() => setDemoOpen((prev) => !prev)}
+            aria-expanded={demoOpen}
+            className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[var(--bg-surface-elevated)]/60 sm:px-6 sm:py-5 cursor-pointer"
+          >
+            <div className="flex min-w-0 items-center gap-3.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--accent-gold)]/35 bg-[var(--accent-gold-soft)] text-[var(--accent-gold)]">
+                <MonitorPlay className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-bold text-[var(--text-primary)] sm:text-base">
+                  Demonstração interativa
+                </p>
+                <p className="mt-0.5 truncate text-xs text-[var(--text-secondary)]">
+                  {demoOpen
+                    ? 'Clique para recolher a demonstração'
+                    : 'Simulação com dados fictícios • Clique para abrir'}
+                </p>
+              </div>
             </div>
-          )}
-          {inlineDemo}
+
+            <div className="flex shrink-0 items-center gap-2">
+              <span className="hidden rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 font-mono-tech text-[11px] font-medium text-[var(--text-secondary)] sm:inline-block">
+                {demoOpen ? 'Recolher' : 'Abrir'}
+              </span>
+              <span
+                className={`flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-transform duration-300 ${
+                  demoOpen ? 'rotate-180 border-[var(--accent-gold)] text-[var(--accent-gold)]' : ''
+                }`}
+              >
+                <ChevronDown className="h-4 w-4" />
+              </span>
+            </div>
+          </button>
+
+          <AnimatePresence initial={false}>
+            {demoOpen && (
+              <motion.div
+                key="demo-shutter"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden border-t border-[var(--border-subtle)]"
+              >
+                <div className="bg-[var(--bg-canvas)]/50 p-3 sm:p-5">
+                  {project.privacyNote && (
+                    <div className="mb-3 flex items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--text-secondary)]">
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-gold)]" />
+                      <span>{project.privacyNote}</span>
+                    </div>
+                  )}
+                  {inlineDemo}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.section>
       ) : (
         <motion.div
