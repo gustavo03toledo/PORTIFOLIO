@@ -2,8 +2,7 @@ export type ProjectCategory =
   | 'Todos'
   | 'Automação'
   | 'Full Stack'
-  | 'Front-End'
-  | 'Mobile';
+  | 'Front-End';
 
 export type PreviewVariant =
   | 'sge-fatec'
@@ -11,8 +10,7 @@ export type PreviewVariant =
   | 'sbf-panorama'
   | 'chamada-escolar'
   | 'amigo-secreto'
-  | 'catalogo-calcados'
-  | 'tokstok-mobile';
+  | 'catalogo-calcados';
 
 export interface ProjectModule {
   title: string;
@@ -395,46 +393,6 @@ export const projects: Project[] = [
     impact:
       'Reduziu drasticamente o tempo gasto respondendo perguntas repetitivas no WhatsApp e deu independência total para a lojista atualizar o catálogo em segundos.',
   },
-  {
-    slug: 'tokstok-mobile-estoque',
-    index: '07',
-    title: 'TokStok Mobile',
-    shortTitle: 'TokStok Mobile',
-    tagline:
-      'Substituiu anotações manuais de estoque por um app mobile integrado a API própria para registrar entradas, saídas e alertas de falta.',
-    category: 'Mobile',
-    tags: ['React Native', 'Expo', 'Node.js', 'REST API', 'Axios', 'React Navigation'],
-    year: '2025',
-    status: 'Mobile',
-    featured: false,
-    repoUrl: 'https://github.com/gustavo03toledo/TOKSTOKfront',
-    extraRepoUrl: {
-      label: 'API Back-End',
-      url: 'https://github.com/gustavo03toledo/tokstokApi',
-    },
-    preview: 'tokstok-mobile',
-    accent: '#38BDF8',
-    summary:
-      'Aplicativo multiplataforma (Android, iOS e Web) conectado a uma API REST própria em Node.js para controlar produtos, equipe e movimentações de estoque diretamente pelo celular, destacando automaticamente itens próximos de acabar.',
-    challenge:
-      'Anotar entradas e saídas de mercadoria em papel ou esperar chegar ao computador para atualizar o estoque gerava defasagem nos números e atrasava a reposição de produtos com baixa quantidade.',
-    solution:
-      'Construí o aplicativo mobile em React Native (Expo) integrado à API própria, colocando o lançamento rápido de movimentações direto na tela inicial e listando automaticamente os itens em nível crítico.',
-    highlights: [
-      'Lançamento rápido no chão de loja: registra entrada, saída ou ajuste direto pelo celular no momento em que acontece.',
-      'Alerta automático de estoque baixo: destaca produtos críticos para evitar rupturas antes que faltem.',
-      'Gestão centralizada de produtos e funcionários com filtros rápidos por tipo de movimentação.',
-      'Base única rodando em Android, iOS e Web via Expo.',
-    ],
-    architecture: [
-      { label: 'Mobile', value: 'React Native + Expo' },
-      { label: 'Navegação & HTTP', value: 'React Navigation + Axios' },
-      { label: 'Back-End', value: 'API REST Node.js' },
-      { label: 'Interface', value: 'Dark responsiva multiplataforma' },
-    ],
-    impact:
-      'Trouxe agilidade para o controle de estoque na palma da mão com integração ponta a ponta entre aplicativo e servidor.',
-  },
 ];
 
 export const projectCategories: ProjectCategory[] = [
@@ -442,7 +400,6 @@ export const projectCategories: ProjectCategory[] = [
   'Automação',
   'Full Stack',
   'Front-End',
-  'Mobile',
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

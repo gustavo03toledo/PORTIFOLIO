@@ -10,7 +10,6 @@ import {
   FolderArchive,
   Gift,
   Lock,
-  Package,
   RefreshCw,
   Scale,
   ShoppingBag,
@@ -422,47 +421,13 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ variant, compact
               </div>
               <p className="mt-2 truncate text-[10px] font-semibold">{shoe.name}</p>
               <p className="font-mono-tech text-[8px] text-white/45">{shoe.sizes}</p>
-              <p className="mt-1 font-mono-tech text-[10px] text-[#E0B07B]">{shoe.price}</p>
-            </div>
+            <div className="mt-1 font-mono-tech text-[10px] text-[#E0B07B]">{shoe.price}</div>
+          </div>
           ))}
         </div>
       </div>
     );
   }
 
-  // tokstok-mobile
-  return (
-    <div
-      className={`relative ${heightClass} w-full overflow-hidden bg-gradient-to-br from-[#0B1520] via-[#0D1117] to-[#090A0D] p-4 sm:p-5 text-[#F5F2EB] select-none`}
-    >
-      <div className="pointer-events-none absolute -top-10 -left-10 h-36 w-36 rounded-full bg-[#38BDF8]/20 blur-3xl" />
-
-      <div className="flex items-center justify-between text-[10px]">
-        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[#7DD3FC]">
-          <Package className="h-3.5 w-3.5" />
-          React Native • Expo
-        </span>
-        <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono-tech text-[9px] text-white/70">
-          REST API
-        </span>
-      </div>
-
-      <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-        <div className="rounded-xl border border-[#38BDF8]/25 bg-[#38BDF8]/10 p-3">
-          <p className="font-mono-tech text-[9px] uppercase text-[#7DD3FC]">Movimentações</p>
-          <p className="mt-1 text-lg font-bold">+142</p>
-          <p className="text-[9px] text-white/60">Entrada • Saída • Ajuste</p>
-        </div>
-        <div className="rounded-xl border border-[#A83244]/35 bg-[#A83244]/15 p-3">
-          <p className="font-mono-tech text-[9px] uppercase text-[#FDA4AF]">Estoque Crítico</p>
-          <p className="mt-1 text-lg font-bold">04 itens</p>
-          <p className="text-[9px] text-white/60">Alerta automático</p>
-        </div>
-        <div className="col-span-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px]">
-          <span className="text-white/75">Cadeira Eames • SKU #409</span>
-          <span className="font-mono-tech text-[#34D399]">+12 ENTRADA</span>
-        </div>
-      </div>
-    </div>
-  );
+  return null;
 };
