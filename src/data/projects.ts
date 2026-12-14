@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: 'SGE-FATEC — Gestão de Estágios',
     shortTitle: 'SGE-FATEC',
     tagline:
-      'Sistema web que centralizou ~900 documentos de estágio por ano na FATEC Cotia, alinhado à Lei nº 11.788/08.',
+      'Substituiu e-mails manuais e planilhas soltas de ~900 documentos de estágio por ano por um portal centralizado na FATEC Cotia.',
     category: 'Automação',
     tags: [
       'JavaScript',
@@ -74,56 +74,56 @@ export const projects: Project[] = [
     restrictedAccess: true,
     hasInteractiveDemo: true,
     privacyNote:
-      'Sistema em uso na FATEC Cotia. Por conter dados acadêmicos (LGPD), o acesso real é restrito — teste o fluxo abaixo com dados fictícios.',
+      'Sistema em uso na FATEC Cotia. Por conter dados acadêmicos (LGPD), o acesso real é restrito — abra a demonstração acima para testar com dados fictícios.',
     repoUrl: 'https://github.com/gustavo03toledo/SGE-FATEC',
     preview: 'sge-fatec',
     accent: '#D4A373',
     summary:
-      'Aplicação web criada durante o estágio na FATEC Cotia para substituir o fluxo manual de e-mails e planilhas de cerca de 900 documentos anuais por um portal centralizado, rastreável e alinhado à Lei nº 11.788/08.',
+      'Aplicação web criada durante o estágio na FATEC Cotia para acabar com o controle manual de cerca de 900 documentos de estágio por ano. O que antes dependia de dezenas de e-mails, downloads manuais e planilhas paralelas passou a rodar em um fluxo único e organizado, alinhado à Lei nº 11.788/08.',
     challenge:
-      'A gestão de estágios da unidade operava manualmente via trocas de e-mails e controle paralelo em planilhas para cerca de 900 documentos por ano, exigindo downloads constantes, validações dispersas e gerando retrabalho e risco de perda de prazos.',
+      'Antes do sistema, toda a rotina de estágios acontecia por troca de e-mails e planilhas separadas para cerca de 900 documentos anuais. A equipe precisava baixar cada PDF manualmente, salvar na pasta certa, conferir prazos um por um e escrever respostas manuais para cada aluno — gerando retrabalho diário e risco constante de perder prazos obrigatórios.',
     solution:
-      'Construí uma aplicação web em Google Apps Script sem custo de infraestrutura, integrando Google Sheets como base estruturada, Google Drive API para arquivamento automático e Gmail API para notificações de aprovação e pendências.',
+      'Desenvolvi um portal web sem custo de servidor usando o próprio ecossistema Google da faculdade. O aluno envia os documentos e acompanha tudo online; a secretaria analisa, aprova ou pede ajustes em poucos cliques, enquanto o sistema arquiva o PDF automaticamente no Google Drive e dispara o e-mail de retorno ao estudante.',
     highlights: [
-      'Portal do Aluno para envio padronizado de termos, aditivos e relatórios com acompanhamento de status em tempo real.',
-      'Dashboard Administrativa para triagem, deferimentos/indeferimentos, filtros rápidos e controle de prazos regimentais.',
-      'Notificações automáticas por e-mail (Gmail API) a cada aprovação, devolução ou pendência documental.',
-      'Catalogação e arquivamento estruturado no Google Drive sem downloads manuais.',
+      'Portal do Aluno: envio padronizado de termos, aditivos e relatórios com acompanhamento de status sem precisar mandar e-mails cobrando retorno.',
+      'Triagem rápida para a secretaria: painel único para aprovar, pedir correção com motivo e filtrar documentos urgentes ou atrasados.',
+      'Avisos automáticos por e-mail: cada aprovação, pendência ou lembrete de prazo é disparado automaticamente pelo sistema.',
+      'Arquivamento sem trabalho manual: todos os PDFs enviados já são organizados automaticamente nas pastas corretas do Google Drive.',
     ],
     modules: [
       {
         title: 'Portal do Aluno',
-        badge: 'Discente',
+        badge: 'Autoatendimento',
         description:
-          'Envio padronizado de termos, aditivos e relatórios com acompanhamento transparente de cada etapa.',
+          'O estudante envia seus documentos em PDF, acompanha cada etapa e reenvia correções em um só lugar.',
       },
       {
-        title: 'Dashboard Administrativa',
-        badge: 'Triagem',
+        title: 'Painel da Secretaria',
+        badge: 'Triagem & Prazos',
         description:
-          'Controle de deferimentos, indeferimentos, filtros avançados e prazos conforme a Lei nº 11.788/08.',
+          'Centraliza aprovações, devoluções com justificativa e filtros rápidos para evitar perda de prazos da Lei do Estágio.',
       },
       {
-        title: 'Notificações Automáticas',
-        badge: 'Gmail API',
+        title: 'Avisos Automáticos',
+        badge: 'E-mail Integrado',
         description:
-          'Disparo automático de e-mails informando discentes sobre aprovações e pendências.',
+          'Elimina respostas repetitivas enviando e-mails automáticos a cada decisão ou vencimento próximo.',
       },
       {
-        title: 'Arquivo Estruturado',
-        badge: 'Drive API',
+        title: 'Arquivo Organizado',
+        badge: 'Google Drive',
         description:
-          'Organização automática de todos os PDFs enviados diretamente nas pastas institucionais.',
+          'Cataloga e guarda automaticamente cada PDF recebido na pasta certa, sem downloads manuais.',
       },
     ],
     architecture: [
       { label: 'Interface', value: 'JavaScript, HTML5 e CSS3' },
       { label: 'Backend', value: 'Google Apps Script' },
       { label: 'Dados & Arquivos', value: 'Google Sheets + Drive API' },
-      { label: 'Norma & E-mail', value: 'Gmail API • Lei nº 11.788/08' },
+      { label: 'E-mail & Norma', value: 'Gmail API • Lei nº 11.788/08' },
     ],
     impact:
-      'Centralizou todo o fluxo de ~900 documentos/ano, eliminou controles paralelos e trouxe agilidade e conformidade legal para a secretaria.',
+      'Centralizou todo o fluxo de ~900 documentos/ano, eliminou controles paralelos em planilhas avulsas e reduziu drasticamente o tempo operacional da secretaria.',
   },
   {
     slug: 'controle-financeiro-pessoal-familiar',
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     title: 'Controle Financeiro',
     shortTitle: 'Controle Financeiro',
     tagline:
-      'Execução de caixa, cartões de crédito parcelados, divisão de contas para casal e sincronização resiliente com Google Sheets.',
+      'Substituiu planilhas lentas no celular por um app ágil para controlar caixa, cartões parcelados e divisão de contas de casal.',
     category: 'Full Stack',
     tags: [
       'React',
@@ -148,68 +148,68 @@ export const projects: Project[] = [
     restrictedAccess: true,
     hasInteractiveDemo: true,
     privacyNote:
-      'Sistema ativo de uso pessoal e familiar. Por conter dados financeiros privados (LGPD), o ambiente real é restrito — interaja com a demonstração abaixo.',
+      'Sistema ativo de uso pessoal e familiar. Por conter dados financeiros privados (LGPD), o ambiente real é restrito — teste a demonstração acima.',
     repoUrl: 'https://github.com/gustavo03toledo/CONTROLE-FINANCEIRO',
     preview: 'controle-financeiro',
     accent: '#10B981',
     summary:
-      'Aplicação financeira que transforma o Google Sheets em um app ágil para execução de caixa, controle de cartões parcelados, visão anual e divisão de contas entre casais — com cálculos imediatos no navegador (Optimistic UI) e fila Outbox idempotente.',
+      'Aplicação web que transforma a planilha financeira da família em um aplicativo rápido e fácil de usar no celular. Permite quitar contas com um toque, acompanhar faturas parceladas de cartão, projetar os próximos meses e dividir despesas de casal com resumo pronto para o WhatsApp.',
     challenge:
-      'Controlar orçamento familiar, faturas parceladas e divisão de despesas direto em planilhas é lento no celular, sujeito a erros de fórmula e dependente da latência do servidor a cada clique.',
+      'Acompanhar o orçamento da casa, vários cartões parcelados e o acerto mensal entre duas pessoas direto em planilhas era trabalhoso no celular: células pequenas, fórmulas fáceis de quebrar e espera demorada a cada atualização faziam o controle ficar atrasado ou ser abandonado.',
     solution:
-      'Desenvolvi o front-end em React + Vite + Recharts com um motor financeiro client-side que recalcula tudo instantaneamente, enfileirando mutações em segundo plano via Outbox persistida no localStorage com requestId idempotente.',
+      'Criei um aplicativo em React conectado ao Google Sheets em segundo plano. Tudo o que o usuário clica atualiza na hora na tela (sem esperar o servidor responder), enquanto uma fila segura salva as mudanças na planilha automaticamente — com proteção contra duplicidade se a internet cair.',
     highlights: [
-      'Motor financeiro no cliente com Optimistic UI recalculando Caixa Real, Saldo Projetado e Taxa de Reserva instantaneamente.',
-      'Fila Outbox persistida em localStorage com requestId único, retry automático e recuperação sem duplicar lançamentos.',
-      'Gestão híbrida de cartões combinando fatura fechada, compras parceladas e detecção automática de diferença não detalhada.',
-      'Divisão de contas para casais (individual ou 50/50) com baixa em lote e resumo pronto para WhatsApp.',
+      'Resposta instantânea no celular: ao marcar uma conta como paga ou lançar um gasto, o saldo real, o saldo projetado e a meta de reserva recalculam na hora.',
+      'Sincronização à prova de queda de rede: se a conexão oscilar, o sistema guarda a alteração em fila e permite reenviar em 1 clique sem nunca duplicar valores.',
+      'Cartões de crédito sem surpresas: compara o total da fatura fechada com as compras parceladas lançadas e alerta na hora se existir diferença sem detalhar.',
+      'Acerto de casal em segundos: marca cada despesa como individual ou 50/50 e gera a mensagem pronta para enviar o fechamento no WhatsApp.',
     ],
     modules: [
       {
-        title: 'Dashboard & Caixa',
-        badge: 'Recharts',
+        title: 'Painel de Caixa',
+        badge: 'Tempo Real',
         description:
-          'KPIs de Caixa Real, Saldo Projetado, Reservas e gráficos de fluxo anual e despesas por categoria.',
+          'Mostra quanto já saiu, quanto falta pagar, o saldo projetado do mês e se a meta de reserva foi atingida.',
       },
       {
-        title: 'Cartões Híbridos',
-        badge: 'Parcelas',
+        title: 'Cartões Parcelados',
+        badge: 'Limite & Fatura',
         description:
-          'Controle de limite, fatura em lote, compras parceladas e alerta de discrepância não detalhada.',
+          'Acompanha uso do limite, parcelas futuras e avisa automaticamente quando falta detalhar algum gasto da fatura.',
       },
       {
-        title: 'Divisão Casal',
+        title: 'Divisão de Casal',
         badge: 'WhatsApp',
         description:
-          'Separação de despesas por pessoa ou 50/50 com quitação em lote e resumo pronto para envio.',
+          'Separa rapidamente o que é individual ou 50/50 e monta o resumo pronto para enviar no WhatsApp.',
       },
       {
-        title: 'Visão Anual & Escopo',
+        title: 'Visão Anual',
         badge: '12 Meses',
         description:
-          'Tabela expansível por mês com modal que escolhe editar apenas o mês atual ou replicar para futuros.',
+          'Permite editar uma conta fixa escolhendo aplicar a mudança só neste mês ou replicar para todos os meses futuros.',
       },
       {
-        title: 'Motor Client-Side',
+        title: 'Cálculo Instantâneo',
         badge: 'Optimistic UI',
         description:
-          'Regras espelhadas no navegador para resposta imediata sem travar esperando a planilha.',
+          'Recalcula todos os indicadores direto no navegador para dar fluidez de app nativo sem travar esperando a planilha.',
       },
       {
-        title: 'Fila Outbox',
-        badge: 'Idempotente',
+        title: 'Fila Segura',
+        badge: 'Outbox Sync',
         description:
-          'Sincronização em segundo plano com retry automático e proteção contra duplicidade.',
+          'Salva alterações em segundo plano com reenvio automático e proteção contra lançamentos duplicados.',
       },
     ],
     architecture: [
       { label: 'Frontend', value: 'React 18 + Vite + Tailwind + Recharts' },
       { label: 'Estado', value: 'Context API + Optimistic UI + Outbox' },
       { label: 'Backend', value: 'Google Apps Script + Sheets' },
-      { label: 'HTTP', value: 'POST text/plain (zero preflight)' },
+      { label: 'Comunicação', value: 'POST text/plain (zero preflight)' },
     ],
     impact:
-      'Uniu a fluidez de um app moderno à praticidade do Google Sheets com sincronização resiliente e visão clara do caixa familiar.',
+      'Deixou o controle financeiro familiar tão rápido quanto usar um app de banco, mantendo a liberdade e o histórico organizados no Google Sheets.',
   },
   {
     slug: 'sbf-panorama-gestao-escolar',
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     restrictedAccess: true,
     hasInteractiveDemo: true,
     privacyNote:
-      'Sistema ativo em secretaria escolar. Por conter dados pessoais de alunos e famílias (LGPD), o acesso real é restrito — teste o fluxo abaixo com dados fictícios.',
+      'Sistema ativo em secretaria escolar. Por conter dados pessoais de alunos e famílias (LGPD), o acesso real é restrito — teste o fluxo acima com dados fictícios.',
     repoUrl: 'https://github.com/gustavo03toledo/gestaoescolarjardimpanorama',
     extraRepoUrl: {
       label: 'Versão Cotia',
@@ -287,7 +287,7 @@ export const projects: Project[] = [
     title: 'Chamada Escolar',
     shortTitle: 'Chamada Escolar',
     tagline:
-      'Controle diário de frequência escolar Mobile-First sincronizado automaticamente com turmas no Google Drive.',
+      'Eliminou o retrabalho de diários em papel e planilhas pesadas no celular, permitindo fazer a chamada da turma em segundos.',
     category: 'Automação',
     tags: ['React', 'Vite', 'Tailwind CSS', 'Google Apps Script', 'Google Sheets', 'Mobile-First'],
     year: '2026',
@@ -296,21 +296,21 @@ export const projects: Project[] = [
     restrictedAccess: true,
     hasInteractiveDemo: true,
     privacyNote:
-      'Aplicação ativa para lançamento de frequência escolar. Por exibir listas nominais de alunos (LGPD), o acesso real é restrito — teste a demonstração abaixo.',
+      'Aplicação ativa para lançamento de frequência escolar. Por exibir listas nominais de alunos (LGPD), o acesso real é restrito — teste a demonstração acima.',
     repoUrl: 'https://github.com/gustavo03toledo/appchamada-jdpanorama',
     preview: 'chamada-escolar',
     accent: '#10B981',
     summary:
-      'Aplicação Mobile-First e Desktop feita para professores registrarem presenças em segundos, sincronizando turmas e movimentações diretamente das planilhas da Lista Piloto no Google Drive.',
+      'Sistema feito sob medida para professores registrarem a frequência diária pelo celular em segundos, sem precisar abrir planilhas complexas. As turmas já chegam atualizadas com transferências bloqueadas e cada chamada salva automaticamente na planilha mensal da escola.',
     challenge:
-      'Professores precisavam lançar frequência rapidamente pelo celular sem sistemas burocráticos, mantendo as planilhas mensais organizadas e atualizadas com transferências.',
+      'Fazer chamada em folhas impressas ou tentar preencher planilhas grandes na tela do celular tomava tempo precioso de aula. Além disso, sem sincronização automática, acontecia de lançar presença para alunos já transferidos e a secretaria ainda precisava redigitar ou consolidar tudo no fim do mês.',
     solution:
-      'Monorepo com React/Vite na Vercel e Google Apps Script (clasp), sincronizando automaticamente a lista de alunos, bloqueando movimentados e gravando cada chamada na aba mensal da turma.',
+      'Desenvolvi uma interface limpa e intuitiva voltada para quem não tem familiaridade com sistemas técnicos. O professor marca toda a sala como presente em 1 clique, ajusta apenas quem faltou ou entregou atestado, e o sistema grava tudo na aba certa da planilha mensal no Google Drive.',
     highlights: [
-      'Interface simples e direta, desenhada para uso rápido em celular.',
-      'Sincronização automática das turmas e bloqueio de alunos transferidos (TR, TRAN, BXTR).',
-      'Criação automática de planilhas mensais no Drive com abas separadas por sala.',
-      'Zero custo de banco externo, aproveitando o Google Workspace da escola.',
+      'Chamada em segundos no celular: botões grandes (Presente, Falta e Atestado) e atalho para marcar toda a turma presente de uma vez.',
+      'Sem erro com alunos transferidos: sincroniza automaticamente as listas da escola e bloqueia quem já saiu da turma.',
+      'Dias úteis e atestados organizados: pula fins de semana sozinho, registra dias sem aula (feriados/conselhos) e vincula justificativas de atestados.',
+      'Planilha mensal pronta automaticamente: elimina digitação dupla mantendo a grade mensal sempre consolidada para a secretaria.',
     ],
     architecture: [
       { label: 'Frontend', value: 'React + Vite + Tailwind' },
@@ -319,7 +319,7 @@ export const projects: Project[] = [
       { label: 'Deploy', value: 'Vercel' },
     ],
     impact:
-      'Tornou a chamada diária ágil no celular mantendo o consolidado oficial sempre atualizado.',
+      'Tornou a rotina diária dos professores muito mais leve no celular e eliminou a redigitação de frequências na secretaria.',
   },
   {
     slug: 'sorteador-amigo-secreto',
@@ -327,7 +327,7 @@ export const projects: Project[] = [
     title: 'Amigo Secreto',
     shortTitle: 'Amigo Secreto',
     tagline:
-      'Sorteador 100% client-side com algoritmo de grafos (Kuhn), links sigilosos por hash e envio direto no WhatsApp.',
+      'Acabou com sorteios em papel e sites cheios de cadastro: sorteia grupos com restrições de casais e envia links sigilosos no WhatsApp.',
     category: 'Front-End',
     tags: ['React 19', 'TypeScript', 'Tailwind v4', 'Vitest', 'Algoritmos', 'Crypto API'],
     year: '2026',
@@ -338,25 +338,25 @@ export const projects: Project[] = [
     preview: 'amigo-secreto',
     accent: '#A83244',
     summary:
-      'Aplicação stateless de Amigo Secreto onde nem o organizador vê quem tirou quem. Valida restrições de casais/duplas matematicamente em tempo real e revela o resultado em links individuais protegidos.',
+      'Aplicação gratuita e instantânea para organizar Amigo Secreto sem criar conta, sem anúncios e com sigilo real — nem mesmo quem organiza consegue ver quem tirou quem. Cola a lista direto do WhatsApp, respeita restrições de casais e gera links individuais protegidos contra curiosos.',
     challenge:
-      'Sorteadores comuns exigem cadastro, expõem os pares ao organizador ou travam em loops quando existem restrições entre participantes.',
+      'Organizar amigo secreto em família ou no trabalho costumava dar dor de cabeça: recortar papéis à mão exigia todos no mesmo lugar, sites prontos pediam cadastro de e-mail de todo mundo e, quando casais não podiam se tirar, era comum o sorteio travar ou alguém descobrir os pares.',
     solution:
-      'Engine client-side com emparelhamento bipartido (algoritmo de Kuhn em O(V·E)), Fisher-Yates com crypto.getRandomValues e payloads ofuscados em Base64 URL-safe com checksum no hash da URL.',
+      'Criei uma ferramenta 100% no navegador (sem banco de dados) onde basta colar a lista de nomes do WhatsApp e definir quem não pode tirar quem. Um algoritmo matemático valida na hora se o sorteio é possível, gera os pares de forma imparcial e codifica cada resultado em um link secreto para enviar no WhatsApp.',
     highlights: [
-      'Validação em tempo real (Algoritmo de Kuhn) detectando combinações impossíveis antes do sorteio.',
-      'Sorteio imparcial com crypto.getRandomValues, heurística MRV e testes unitários em Vitest.',
-      'Importação rápida colando listas direto do WhatsApp.',
-      'Tela anti-curiosos com revelação sob toque, botão ocultar e compartilhamento pronto.',
+      'Cola direto do WhatsApp: limpa numerações, traços e emojis da lista de participantes automaticamente.',
+      'Restrições sem travar: valida matematicamente se as regras de casais/duplas têm solução antes mesmo de sortear.',
+      'Sigilo verdadeiro: nenhum dado vai para servidor e nem o organizador vê o resultado dos outros.',
+      'Tela anti-curiosos: ao abrir o link, o nome fica oculto até o participante tocar para revelar (com botão de esconder novamente).',
     ],
     architecture: [
       { label: 'Frontend', value: 'React 19 + TypeScript + Tailwind v4' },
       { label: 'Algoritmos', value: 'Kuhn + Fisher-Yates + MRV' },
-      { label: 'Estado', value: 'Stateless Base64 + Checksum' },
+      { label: 'Sigilo', value: '100% Client-Side (Base64 + Checksum)' },
       { label: 'Testes', value: 'Vitest' },
     ],
     impact:
-      'Une precisão algorítmica com uma experiência leve, rápida e sem cadastros no celular.',
+      'Resolve em menos de 1 minuto uma organização que antes levava tempo e gerava confusão, funcionando perfeitamente no celular.',
   },
   {
     slug: 'catalogo-dinamico-calcados',
@@ -364,7 +364,7 @@ export const projects: Project[] = [
     title: 'Catálogo de Calçados',
     shortTitle: 'Catálogo Calçados',
     tagline:
-      'Vitrine Mobile-First alimentada automaticamente pelo Google Drive com sacola persistida e pedido no WhatsApp.',
+      'Substituiu o envio manual de dezenas de fotos no WhatsApp por uma vitrine que atualiza sozinha pelas pastas do Google Drive.',
     category: 'Full Stack',
     tags: ['React', 'Vite', 'Tailwind CSS', 'Google Drive', 'Apps Script API', 'WhatsApp'],
     year: '2026',
@@ -375,25 +375,25 @@ export const projects: Project[] = [
     preview: 'catalogo-calcados',
     accent: '#E0B07B',
     summary:
-      'Vitrine digital de varejo sem painel administrativo complexo: a lojista adiciona ou remove fotos nas pastas do Google Drive pelo celular e o catálogo atualiza automaticamente.',
+      'Vitrine online criada para dar autonomia total a uma loja de calçados sem exigir painel administrativo caro nem cadastro manual de estoque. A lojista só sobe ou apaga fotos no Google Drive pelo celular e o site atualiza modelos e numerações automaticamente.',
     challenge:
-      'Pequenos lojistas abandonam catálogos online quando precisam cadastrar manualmente fotos, SKUs e estoque em sistemas tradicionais.',
+      'Pequenos comerciantes perdem horas enviando fotos avulsas no WhatsApp para cada cliente perguntar preço e tamanho — e acabam desistindo de sites tradicionais porque cadastrar produto por produto em painéis complexos consome tempo que não sobra no balcão.',
     solution:
-      'Usei o Google Drive como CMS dinâmico servido por uma API em Google Apps Script com CacheService, conectado a um front-end React com sacola em localStorage e envio para o WhatsApp.',
+      'Transformei as próprias pastas do Google Drive no banco de produtos da loja. A vendedora organiza as fotos pelo celular normalmente, uma API leve em Google Apps Script lê essas pastas com cache rápido, e o cliente monta sua sacola escolhendo a numeração para finalizar o pedido direto no WhatsApp.',
     highlights: [
-      'Zero manutenção de banco: atualizar produtos significa apenas subir ou apagar fotos no Drive.',
-      'Consumo seguro de API Google Apps Script sem bloqueio de CORS.',
-      'Sacola persistida em localStorage com numeração escolhida e link da foto no WhatsApp.',
-      'Atualização de cache sob demanda via parâmetro ?refresh=true.',
+      'Manutenção zero para a lojista: chegou modelo novo ou acabou o estoque? Basta adicionar ou remover a foto na pasta do Google Drive pelo celular.',
+      'Atendimento muito mais rápido: o cliente vê categorias e numerações disponíveis sem precisar esperar resposta no chat.',
+      'Pedido organizado no WhatsApp: a sacola já envia a mensagem formatada com o modelo, tamanho escolhido e o link da foto.',
+      'Custo zero de hospedagem e banco de dados, pensado para a realidade do pequeno varejo.',
     ],
     architecture: [
       { label: 'Frontend', value: 'React + Vite + Tailwind' },
-      { label: 'CMS', value: 'Pastas do Google Drive' },
-      { label: 'API', value: 'Google Apps Script + CacheService' },
-      { label: 'Checkout', value: 'WhatsApp Deep Link' },
+      { label: 'Gestão de Fotos', value: 'Pastas do Google Drive' },
+      { label: 'API & Cache', value: 'Google Apps Script + CacheService' },
+      { label: 'Pedido', value: 'WhatsApp Deep Link' },
     ],
     impact:
-      'Autonomia total de atualização pelo celular para a lojista com custo zero de infraestrutura.',
+      'Reduziu drasticamente o tempo gasto respondendo perguntas repetitivas no WhatsApp e deu independência total para a lojista atualizar o catálogo em segundos.',
   },
   {
     slug: 'tokstok-mobile-estoque',
@@ -401,7 +401,7 @@ export const projects: Project[] = [
     title: 'TokStok Mobile',
     shortTitle: 'TokStok Mobile',
     tagline:
-      'Aplicativo React Native (Expo) + API REST Node.js para gestão de funcionários, produtos e movimentações de estoque.',
+      'Substituiu anotações manuais de estoque por um app mobile integrado a API própria para registrar entradas, saídas e alertas de falta.',
     category: 'Mobile',
     tags: ['React Native', 'Expo', 'Node.js', 'REST API', 'Axios', 'React Navigation'],
     year: '2025',
@@ -415,25 +415,25 @@ export const projects: Project[] = [
     preview: 'tokstok-mobile',
     accent: '#38BDF8',
     summary:
-      'Solução multiplataforma (Android, iOS e Web) composta por app React Native (Expo) e API REST dedicada para cadastro de funcionários, produtos, alertas de estoque crítico e entradas/saídas.',
+      'Aplicativo multiplataforma (Android, iOS e Web) conectado a uma API REST própria em Node.js para controlar produtos, equipe e movimentações de estoque diretamente pelo celular, destacando automaticamente itens próximos de acabar.',
     challenge:
-      'Registrar movimentações de estoque no dia a dia exige rapidez no celular, filtros por operação e visibilidade imediata de itens críticos.',
+      'Anotar entradas e saídas de mercadoria em papel ou esperar chegar ao computador para atualizar o estoque gerava defasagem nos números e atrasava a reposição de produtos com baixa quantidade.',
     solution:
-      'Aplicativo mobile com navegação em stack, tema escuro legível, formulário rápido na tela inicial e integração via Axios com a API REST própria.',
+      'Construí o aplicativo mobile em React Native (Expo) integrado à API própria, colocando o lançamento rápido de movimentações direto na tela inicial e listando automaticamente os itens em nível crítico.',
     highlights: [
-      'CRUD completo de funcionários e produtos com validações e feedback visual.',
-      'Registro de ENTRADA, SAÍDA e AJUSTE com filtros por tipo.',
-      'Listagem automática de produtos com estoque crítico.',
-      'Compatível com Android, iOS e Web via Expo.',
+      'Lançamento rápido no chão de loja: registra entrada, saída ou ajuste direto pelo celular no momento em que acontece.',
+      'Alerta automático de estoque baixo: destaca produtos críticos para evitar rupturas antes que faltem.',
+      'Gestão centralizada de produtos e funcionários com filtros rápidos por tipo de movimentação.',
+      'Base única rodando em Android, iOS e Web via Expo.',
     ],
     architecture: [
       { label: 'Mobile', value: 'React Native + Expo' },
-      { label: 'HTTP', value: 'React Navigation + Axios' },
+      { label: 'Navegação & HTTP', value: 'React Navigation + Axios' },
       { label: 'Back-End', value: 'API REST Node.js' },
-      { label: 'UI', value: 'Dark responsiva multiplataforma' },
+      { label: 'Interface', value: 'Dark responsiva multiplataforma' },
     ],
     impact:
-      'Integração ponta a ponta entre aplicativo mobile multiplataforma e API REST própria.',
+      'Trouxe agilidade para o controle de estoque na palma da mão com integração ponta a ponta entre aplicativo e servidor.',
   },
 ];
 
