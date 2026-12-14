@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Check, Loader2 } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { profile } from './data/profile';
 import { Navbar } from './components/Navbar';
@@ -10,10 +10,13 @@ import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
 import { CommandPalette } from './components/CommandPalette';
 import { Home } from './pages/Home';
-import { Projetos } from './pages/Projetos';
-import { ProjetoDetalhe } from './pages/ProjetoDetalhe';
-import { Sobre } from './pages/Sobre';
-import { Contato } from './pages/Contato';
+
+const Projetos = lazy(() => import('./pages/Projetos').then((m) => ({ default: m.Projetos })));
+const ProjetoDetalhe = lazy(() =>
+  import('./pages/ProjetoDetalhe').then((m) => ({ default: m.ProjetoDetalhe })),
+);
+const Sobre = lazy(() => import('./pages/Sobre').then((m) => ({ default: m.Sobre })));
+const Contato = lazy(() => import('./pages/Contato').then((m) => ({ default: m.Contato })));
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -84,24 +87,33 @@ const AppShell: React.FC = () => {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: 'easeOut' }}
           >
-            <Routes location={location}>
-              <Route
-                path="/"
-                element={<Home onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />}
-              />
-              <Route path="/projetos" element={<Projetos />} />
-              <Route path="/projetos/:slug" element={<ProjetoDetalhe />} />
-              <Route path="/projetos/:slug/demo" element={<ProjetoDetalhe />} />
-              <Route path="/sobre" element={<Sobre />} />
-              <Route
-                path="/contato"
-                element={<Contato onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />}
-              />
-              <Route
-                path="*"
-                element={<Home onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />}
-              />
-            </Routes>
+            <Suspense
+              fallback={
+                <div className="flex min-h-[60vh] items-center justify-center gap-2 text-xs text-[var(--text-muted)]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-gold)]" />
+                  <span>Carregando...</span>
+                </div>
+              }
+            >
+              <Routes location={location}>
+                <Route
+                  path="/"
+                  element={<Home onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />}
+                />
+                <Route path="/projetos" element={<Projetos />} />
+                <Route path="/projetos/:slug" element={<ProjetoDetalhe />} />
+                <Route path="/projetos/:slug/demo" element={<ProjetoDetalhe />} />
+                <Route path="/sobre" element={<Sobre />} />
+                <Route
+                  path="/contato"
+                  element={<Contato onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />}
+                />
+                <Route
+                  path="*"
+                  element={<Home onCopyEmail={handleCopyEmail} emailCopied={emailCopied} />}
+                />
+              </Routes>
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

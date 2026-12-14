@@ -70,8 +70,8 @@ export const profile = {
   },
   metrics: [
     { value: '6/6', label: 'Ciclos FATEC', detail: 'Formado em Jul/2026' },
-    { value: '~900', label: 'Docs/Ano', detail: 'Automatizados no SGE-FATEC' },
-    { value: '6', label: 'Cases Reais', detail: 'Institucionais, Finanças & Web' },
+    { value: '6', label: 'Projetos', detail: 'Com estudo de caso' },
+    { value: '24', label: 'Repositórios', detail: 'Públicos no GitHub' },
     { value: '100%', label: 'Foco Prático', detail: 'Do problema à produção' },
   ],
 };

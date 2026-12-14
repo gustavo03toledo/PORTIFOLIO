@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -11,6 +11,7 @@ import {
   Github,
   Layers,
   Lightbulb,
+  Loader2,
   Lock,
   MonitorPlay,
   ShieldCheck,
@@ -20,10 +21,21 @@ import {
 import { getProjectBySlug, projects } from '../data/projects';
 import { ProjectPreview } from '../components/ProjectPreview';
 import { SpotlightCard } from '../components/SpotlightCard';
-import { SgeFatecDemo } from '../components/demos/SgeFatecDemo';
-import { ControleFinanceiroDemo } from '../components/demos/ControleFinanceiroDemo';
-import { GestaoEscolarDemo } from '../components/demos/GestaoEscolarDemo';
-import { ChamadaEscolarDemo } from '../components/demos/ChamadaEscolarDemo';
+
+const SgeFatecDemo = lazy(() =>
+  import('../components/demos/SgeFatecDemo').then((m) => ({ default: m.SgeFatecDemo })),
+);
+const ControleFinanceiroDemo = lazy(() =>
+  import('../components/demos/ControleFinanceiroDemo').then((m) => ({
+    default: m.ControleFinanceiroDemo,
+  })),
+);
+const GestaoEscolarDemo = lazy(() =>
+  import('../components/demos/GestaoEscolarDemo').then((m) => ({ default: m.GestaoEscolarDemo })),
+);
+const ChamadaEscolarDemo = lazy(() =>
+  import('../components/demos/ChamadaEscolarDemo').then((m) => ({ default: m.ChamadaEscolarDemo })),
+);
 
 export const ProjetoDetalhe: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -218,7 +230,16 @@ export const ProjetoDetalhe: React.FC = () => {
                       <span>{project.privacyNote}</span>
                     </div>
                   )}
-                  {inlineDemo}
+                  <Suspense
+                    fallback={
+                      <div className="flex items-center justify-center gap-2.5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 text-xs text-[var(--text-secondary)]">
+                        <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-gold)]" />
+                        <span>Carregando demonstração...</span>
+                      </div>
+                    }
+                  >
+                    {inlineDemo}
+                  </Suspense>
                 </div>
               </motion.div>
             )}
