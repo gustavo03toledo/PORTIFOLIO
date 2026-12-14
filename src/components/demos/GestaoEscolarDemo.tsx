@@ -47,7 +47,7 @@ const initialStudents: DemoStudentBF[] = [
     presencas: 38,
     diasLetivos: 40,
     status: 'Pendente',
-    obs: ['P+UE', 'TEG'],
+    obs: ['Autoriz. Imagem', 'Transp. Escolar'],
   },
   {
     id: 'bf-2',
@@ -61,7 +61,7 @@ const initialStudents: DemoStudentBF[] = [
     presencas: 28,
     diasLetivos: 40,
     status: 'Pendente',
-    obs: ['P'],
+    obs: ['Autoriz. Imagem'],
   },
   {
     id: 'bf-3',
@@ -75,7 +75,7 @@ const initialStudents: DemoStudentBF[] = [
     presencas: 27,
     diasLetivos: 40,
     status: 'Conferido',
-    obs: ['P+UE', '@'],
+    obs: ['Autoriz. Imagem', 'E-mail OK'],
   },
   {
     id: 'bf-4',
@@ -89,7 +89,7 @@ const initialStudents: DemoStudentBF[] = [
     presencas: 21,
     diasLetivos: 40,
     status: 'Pendente',
-    obs: ['NÃO'],
+    obs: [],
   },
 ];
 
@@ -198,12 +198,12 @@ export const GestaoEscolarDemo: React.FC = () => {
 
   const activeTip =
     tab === 'bolsa'
-      ? 'Lê o PDF oficial no navegador (PDF.js) e alerta abaixo de 60% (Infantil) ou 75% (Fundamental).'
+      ? 'Antes, cada aluno era conferido na mão. Aqui o PDF é lido no navegador e quem está abaixo do mínimo já aparece destacado.'
       : tab === 'declaracoes'
-        ? 'As declarações puxam o R.A. da Lista Piloto e podem ser impressas em lote para a turma toda.'
+        ? 'Sem copiar e colar nome por nome: o documento já sai preenchido em folha A4, inclusive para a turma inteira.'
         : tab === 'piloto'
-          ? 'Cruza o relatório da SED com o Drive e marca direito de imagem e peruas escolares em 1 toque.'
-          : 'O Quadro Escolar consolida ativos, movimentados e turnos automaticamente a partir das salas.';
+          ? 'Compara o relatório oficial de matrículas com as planilhas da escola e permite marcar observações em 1 toque.'
+          : 'Mostra o total de alunos ativos, transferidos e por turno sem precisar somar planilha por planilha.';
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
@@ -224,7 +224,7 @@ export const GestaoEscolarDemo: React.FC = () => {
               Gestão Escolar &amp; Bolsa Família
             </h3>
             <p className="text-xs text-[var(--text-secondary)]">
-              Conferência bimestral, declarações A4, Lista Piloto e Quadro Escolar
+              Conferência do Bolsa Família, declarações A4, listas de turmas e resumo da escola
             </p>
           </div>
         </div>
@@ -235,8 +235,8 @@ export const GestaoEscolarDemo: React.FC = () => {
               [
                 ['bolsa', 'Bolsa Família'],
                 ['declaracoes', 'Declarações A4'],
-                ['piloto', 'Lista Piloto'],
-                ['qe', 'Quadro (QE)'],
+                ['piloto', 'Listas de Turmas'],
+                ['qe', 'Resumo Geral'],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -560,7 +560,7 @@ export const GestaoEscolarDemo: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold">
               <Table2 className="h-4 w-4 text-[var(--accent-gold)]" />
-              <span>Marcadores (OBS) &amp; Lista Piloto</span>
+              <span>Listas de Turmas &amp; Observações Rápidas</span>
             </div>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono-tech text-[10px] text-emerald-700 dark:text-emerald-400">
               <ClipboardCheck className="h-3 w-3" />
@@ -587,7 +587,7 @@ export const GestaoEscolarDemo: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap gap-1.5">
-                  {['P+UE', 'TEG', '@', 'TRANSPORTE'].map((tag) => {
+                  {['Autoriz. Imagem', 'Transp. Escolar', 'E-mail OK', 'Perua'].map((tag) => {
                     const active = st.obs.includes(tag);
                     return (
                       <button
@@ -616,7 +616,7 @@ export const GestaoEscolarDemo: React.FC = () => {
         <div className="p-4 sm:p-6">
           <div className="flex items-center gap-2 text-sm font-bold">
             <BarChart3 className="h-4 w-4 text-[var(--accent-gold)]" />
-            <span>Consolidado Automático — Quadro Escolar</span>
+            <span>Resumo Geral da Escola (Consolidado Automático)</span>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

@@ -217,7 +217,7 @@ export const projects: Project[] = [
     title: 'Gestão Escolar & Bolsa Família',
     shortTitle: 'Gestão Escolar',
     tagline:
-      'Conferência bimestral do Bolsa Família, emissão de declarações em folha A4 e cruzamento SED × Lista Piloto.',
+      'Transformou dias de conferência manual em planilhas e PDFs em minutos de trabalho automatizado para a secretaria escolar.',
     category: 'Automação',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel Serverless', 'Google Apps Script', 'PDF.js'],
     year: '2026',
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     restrictedAccess: true,
     hasInteractiveDemo: true,
     privacyNote:
-      'Sistema ativo em secretaria escolar. Por lidar com R.A. e NIS de alunos (LGPD), o acesso real é restrito — teste o fluxo abaixo com dados fictícios.',
+      'Sistema ativo em secretaria escolar. Por conter dados pessoais de alunos e famílias (LGPD), o acesso real é restrito — teste o fluxo abaixo com dados fictícios.',
     repoUrl: 'https://github.com/gustavo03toledo/gestaoescolarjardimpanorama',
     extraRepoUrl: {
       label: 'Versão Cotia',
@@ -235,25 +235,51 @@ export const projects: Project[] = [
     preview: 'sbf-panorama',
     accent: '#D4A373',
     summary:
-      'Plataforma web em produção que unifica quatro rotinas de secretaria escolar: conferência bimestral do Bolsa Família, declarações em papel timbrado A4, comparação automática SED × Lista Piloto no Drive e geração do Quadro Escolar.',
+      'Plataforma web criada para eliminar o trabalho braçal da secretaria escolar. O que antes levava dias de conferência manual — cruzar PDFs do Bolsa Família com dezenas de planilhas de chamada, manter listas de alunos atualizadas e preencher declarações uma por uma — passou a ser feito em poucos minutos.',
     challenge:
-      'Secretarias perdiam dias conferindo PDFs do Bolsa Família contra dezenas de planilhas de diários, emitindo declarações manualmente e conciliando transferências da SED.',
+      'A cada bimestre, a equipe da secretaria precisava abrir o PDF oficial do Bolsa Família e procurar centenas de alunos manualmente em dezenas de planilhas de chamada (uma por sala), somando faltas na mão para checar quem atingiu a frequência mínima. Além disso, atualizar as listas de turma sempre que algum aluno entrava ou era transferido e digitar declarações escolares uma a uma consumia dias inteiros e gerava alto risco de erro humano.',
     solution:
-      'Front-end em React + TypeScript integrado via proxy serverless na Vercel (/api/gas) ao Google Apps Script, com leitura de PDF diretamente no navegador via pdfjs-dist.',
+      'Construí uma aplicação web em React + TypeScript conectada às planilhas da escola no Google Drive via Google Apps Script. O funcionário apenas envia o PDF oficial no navegador: o sistema lê os nomes automaticamente, cruza com todas as turmas, calcula percentuais de presença, compara listas de matrícula para apontar entradas/saídas e gera declarações prontas para imprimir em folha A4.',
     highlights: [
-      'Extração de PDFs do Bolsa Família no navegador (Nome, Nascimento, NIS e Responsável).',
-      'Mesa de conferência com memória permanente por NIS e limites automáticos de 60% (Infantil) e 75% (Fundamental).',
-      'Emissão de declarações em papel timbrado A4 (Matrícula, Transferência, Frequência e Conclusão em lote).',
-      'Cruzamento automático SED × Lista Piloto identificando movimentações (MS, BXTR, TRAN, REMA).',
+      'Conferência do Bolsa Família em minutos: lê o PDF oficial no navegador, cruza com todas as turmas e destaca automaticamente alunos abaixo da frequência mínima (60% no Infantil e 75% no Fundamental).',
+      'Memória inteligente entre bimestres: ajustes manuais de vínculo ficam salvos para o sistema já reconhecer o aluno automaticamente nos ciclos seguintes.',
+      'Declarações A4 prontas em 1 clique: gera Matrícula, Transferência, Frequência com faltas mês a mês e Conclusão (inclusive em lote para a turma inteira) já no papel timbrado da escola.',
+      'Atualização automática das listas de turma: compara o relatório oficial de matrículas com as planilhas da escola, apontando na hora novos alunos, transferências e trocas de sala.',
+    ],
+    modules: [
+      {
+        title: 'Conferência Bolsa Família',
+        badge: 'PDF Automático',
+        description:
+          'Lê o PDF do programa no navegador, cruza com as chamadas de todas as salas e aponta quem está abaixo da frequência mínima sem contar faltas na mão.',
+      },
+      {
+        title: 'Declarações em Folha A4',
+        badge: 'Individual ou Lote',
+        description:
+          'Preenche automaticamente nome, registro escolar, turma, horário e faltas mês a mês no papel timbrado — inclusive gerando toda uma turma de uma vez.',
+      },
+      {
+        title: 'Atualização de Listas de Turma',
+        badge: 'Relatório × Planilhas',
+        description:
+          'Compara o relatório oficial de alunos matriculados com as planilhas internas da escola, destacando quem chegou, mudou de sala ou foi transferido.',
+      },
+      {
+        title: 'Resumo Geral da Escola',
+        badge: 'Visão Consolidada',
+        description:
+          'Consolida automaticamente o total de alunos ativos, transferidos e a distribuição por etapa e turno sem precisar somar planilha por planilha.',
+      },
     ],
     architecture: [
       { label: 'Frontend', value: 'React + TypeScript + Tailwind' },
       { label: 'Proxy', value: 'Vercel Serverless (/api/gas)' },
       { label: 'Backend', value: 'Google Apps Script + Drive/Sheets' },
-      { label: 'PDF', value: 'pdfjs-dist (client-side)' },
+      { label: 'Leitura de PDF', value: 'pdfjs-dist (no navegador)' },
     ],
     impact:
-      'Reduziu drasticamente o tempo de conferência bimestral e padronizou toda a emissão documental da secretaria.',
+      'Reduziu de dias para minutos as rotinas mais repetitivas da secretaria escolar, eliminando retrabalho manual, erros de digitação e conferências linha por linha.',
   },
   {
     slug: 'chamada-escolar-jd-panorama',

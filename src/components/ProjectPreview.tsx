@@ -253,7 +253,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ variant, compact
               {[
                 { name: 'Fundamental (≥75%)', pct: '92%', bar: 'w-[92%]', color: 'bg-[#10B981]' },
                 { name: 'Infantil (≥60%)', pct: '84%', bar: 'w-[84%]', color: 'bg-[#D4A373]' },
-                { name: 'SED × Lista Piloto', pct: '100%', bar: 'w-full', color: 'bg-[#38BDF8]' },
+                { name: 'Listas Atualizadas', pct: '100%', bar: 'w-full', color: 'bg-[#38BDF8]' },
               ].map((row) => (
                 <div key={row.name}>
                   <div className="flex justify-between text-[9px] text-white/70">
@@ -285,11 +285,11 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ variant, compact
 
             <div className="flex-1 rounded-xl border border-white/10 bg-white/[0.03] p-2.5">
               <div className="font-mono-tech text-[9px] uppercase tracking-wider text-white/40">
-                Vínculo NIS
+                Conferência
               </div>
               <div className="mt-1 flex items-center gap-1.5 text-[10px] text-[#34D399]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span>Memória ativa</span>
+                <span>De dias p/ minutos</span>
               </div>
             </div>
           </div>
